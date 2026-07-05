@@ -20,7 +20,7 @@ export default function Background() {
       <div id="spotlight-el" ref={slRef} style={{ position:"fixed", inset:0, zIndex:1, pointerEvents:"none" }} />
 
       {/* Orbs + particles */}
-      <div style={{ position:"fixed", inset:0, zIndex:0, pointerEvents:"none", overflow:"hidden" }}>
+      <div className="bg-orbs-container">
         <div className="orb orb-1" />
         <div className="orb orb-2" />
         <div className="orb orb-3" />
