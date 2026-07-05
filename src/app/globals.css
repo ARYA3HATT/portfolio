@@ -38,9 +38,9 @@
 html {
   scroll-behavior: smooth;
   width: 100%;
-  max-width: 100%;
-  overflow-x: hidden;
-  scrollbar-gutter: stable both-edges;
+  max-width: 100vw;
+  overflow-x: clip;
+  scrollbar-gutter: stable;
 }
 
 /* Fallback font stack while Google Fonts loads */
@@ -49,8 +49,8 @@ body {
   color: var(--text);
   font-family: 'DM Mono', 'Courier New', monospace;
   width: 100%;
-  max-width: 100%;
-  overflow-x: hidden;
+  max-width: 100vw;
+  overflow-x: clip;
   transition: background 0.4s, color 0.4s;
   font-size: 14px;
   line-height: 1.7;
