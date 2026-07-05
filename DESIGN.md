@@ -240,3 +240,121 @@ To configure or introduce a project:
   * **Known Constraints**: Flat glass contact link-cards. The email contact form is completely retired.
 * **Footer**: Renders name and minimal build copyright notes in a single line.
 * **Button Component**: STATUS: pending restyle. The current `.btn-primary` styling is a placeholder inherited from the existing site and is scheduled to be redesigned. Do NOT treat current button styling as canonical. The restyled button spec will be added to this document (inheriting tokens §3, typography §4, motion §5) when it is implemented. Note: `.btn-primary` is a GLOBAL component used across multiple sections — any restyle affects the entire site.
+
+---
+
+## 11. Preserved Features & Behaviors (Reference)
+
+This section documents how these features currently work, as a reference and fallback. These are NOT frozen — any of them may be intentionally changed, reworked, or replaced during implementation if a better approach is chosen. This record exists so that (1) new or rebuilt sections can match existing behavior for consistency, and (2) if a new approach is abandoned, the original behavior can be restored exactly. Deliberate changes are allowed; accidental loss is not. When in doubt, preserve — but preservation here is a default, not a prohibition.
+
+### 1. Custom Cursor
+* **Component**: [Cursor.tsx](src/components/ui/Cursor.tsx).
+* **Target Cap**: Desktop-only. Runs `window.matchMedia("(hover: none)").matches` to disable mouse features on touch-based devices.
+* **Elements**:
+  * `#cur-dot` (cursor center point): size `7px` x `7px`, background `var(--text)`, border-radius `50%`, fixed-positioned, offset translation `-50% -50%`, transitions `background 0.3s`.
+  * `#cur-ring` (smooth follow ring): size `32px` x `32px`, border `1px solid rgba(255,255,255,.25)`, border-radius `50%`, fixed-positioned, offset translation `-50% -50%`. Transitions `width .25s, height .25s, border-color .25s`.
+* **Physics & Trail**:
+  * Ring lag coefficient: `0.12` relative tracking speed. `rx += (mx - rx) * 0.12`.
+  * Trail dot divs: `7` dot points (width/height `4px`, background `rgba(80,110,255,.4)`, border-radius `50%`, fixed-positioned).
+  * Trail points follow the preceding item position with lag coefficient `0.35 - i * 0.03` (where `i` is trail dot index `0` to `6`).
+  * Trail opacity calculation: `(7 - i) / 7 * 0.35`.
+  * Trail scale falloff: `scale(${1 - i * 0.1})` (representing scale `1` down to `0.4`).
+* **Interaction Expansion**: Hovering active targets matching `a, button, .hover-big` triggers expansion of `#cur-ring` to `52px` x `52px` and shifts border-color to `rgba(255,255,255,.42)`. Hires `MutationObserver` on `document.body` tracking `{ childList: true, subtree: true }` to dynamically bind enters/leaves on new elements.
+* **Light Theme Overrides**: `#cur-ring` border-color overrides to `rgba(0,0,0,.2) !important`, `#cur-dot` background overrides to `#0d0f1a !important`.
+
+### 2. Particle Background / Constellation
+* **Component**: [ParticleBackground.tsx](src/components/ui/ParticleBackground.tsx).
+* **Count**: `90` canvas particles.
+* **Physics Values**:
+  * Particle radius: `0.4px to 1.5px` (`Math.random() * 1.1 + 0.4`).
+  * Particle velocity range: `(Math.random() - 0.5) * 0.44`.
+  * Damping coefficient: `0.997` applied to coordinate velocities on each frame.
+  * Boundary wrapping: Screen edge wrap loops particles exceeding viewport coordinates.
+  * Fill color: `rgba(160,170,255, opacity)` (where base opacity ranges `0.08 to 0.44`).
+* **Mouse Repulsion**: Pushes particles away from mouse position `mp` when squared distance `dd < 16000` (radius `< 126.49px`): `f = (126 - d) / 126 * 0.6; p.vx += dx / d * f * 0.04; p.vy += dy / d * f * 0.04;`.
+* **Connections**: Lines link particles within a distance of `145px`. Stroke style: `rgba(100,110,255, opacity)`, where opacity scales by distance as `(1 - d / 145) * 0.1`. Line stroke width is `.5px`.
+
+### 3. Mouse Spotlight
+* **Component**: [Background.tsx](src/components/ui/Background.tsx).
+* **Element ID**: `#spotlight-el` (fixed position, covers viewport, `zIndex: 1`, `pointerEvents: "none"`).
+* **Dynamic Style**: Mouse movement updates background to `radial-gradient(600px circle at clientX clientY, rgba(68,102,255,.06), transparent 70%)` creating a subtle `600px` ambient light tracker.
+* **Light Theme Overrides**: Hides spotlight element using `display: none` layout rules.
+
+### 4. Film Grain
+* **Component**: [Background.tsx](src/components/ui/Background.tsx).
+* **Element Class**: `.grain-el` (fixed position, covers viewport, `zIndex: 1`, `pointerEvents: "none"`).
+* **Pattern Source**: SVG fractal noise vector background: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E")`.
+* **Opacities**: `0.25` in dark mode, `0.1` in light mode overrides.
+
+### 5. Background Orbs
+* **Component**: [globals.css](src/app/globals.css) classes `.orb`, `.orb-1`, `.orb-2`, `.orb-3`.
+* **Shared Styles**: `position: absolute; border-radius: 50%; filter: blur(110px); pointer-events: none;`.
+* **Orb 1 (Top-Left)**:
+  * Dimensions: size `700px` x `700px`.
+  * Background: `radial-gradient(circle, #2a3fff, transparent 70%)`.
+  * Opacity: `0.08`.
+  * Position: `top: -200px; left: -150px;`.
+  * Animation: `om1 22s ease-in-out infinite alternate`.
+* **Orb 2 (Bottom-Right)**:
+  * Dimensions: size `550px` x `550px`.
+  * Background: `radial-gradient(circle, #7b1fde, transparent 70%)`.
+  * Opacity: `0.07`.
+  * Position: `bottom: -100px; right: -100px;`.
+  * Animation: `om2 27s ease-in-out infinite alternate`.
+* **Orb 3 (Center-Floating)**:
+  * Dimensions: size `380px` x `380px`.
+  * Background: `radial-gradient(circle, #0d50c8, transparent 70%)`.
+  * Opacity: `0.06`.
+  * Position: `top: 45%; left: 50%;` (centered).
+  * Animation: `om3 32s ease-in-out infinite alternate`.
+
+### 6. Scroll Progress Bar + Back-to-Top
+* **Component**: [ScrollUtils.tsx](src/components/ui/ScrollUtils.tsx).
+* **Scroll Progress Bar**: Fixed position at `top: 0; left: 0; zIndex: 500; height: 2px; width: prog%;`. Styled with gradient `linear-gradient(90deg, #4466ff, #9933ff, #ff33aa)` (blue ➔ purple ➔ pink), shadow glow `box-shadow: 0 0 8px rgba(100,100,255,.6)`, and transitions `width .05s linear`.
+* **Back-to-Top ↑ Button**: Fixed position at `bottom: 36px; right: 36px; zIndex: 90; width: 44px; height: 44px;`. Display flex center, font size `16px`, border `1px solid var(--borderl)`, background `rgba(8,8,8,.88)`, color `var(--muted)`, backdrop-filter `blur(8px)`.
+* **Transition**: Appears after `400px` scroll threshold: `opacity: show ? 1 : 0`, `transform: show ? translateY(0) : translateY(14px)`, `pointer-events: show ? auto : none`, with transitions `opacity .3s, transform .3s`.
+
+### 7. Command Palette / Search
+* **Component**: [CmdPalette.tsx](src/components/ui/CmdPalette.tsx).
+* **Trigger**: Activated via `⌘K` or `Ctrl+K`.
+* **Overlay**: `.cmd-overlay` backdrop blur `10px`, background `rgba(0,0,0,.72)` with search card `.cmd-box` (max-width `540px`, border `1px solid #252525`, background `#0e0e0e`, shadow `0 28px 80px rgba(0,0,0,.85)`).
+* **Input**: `.cmd-input` (transparent, border bottom `1px solid var(--border)`, font size `14px` in `DM Mono`).
+* **Filtering & List**: Fuzzy matches search query `q` against label name or category ignoring casing. List displays smooth scroll section links, dynamic projects (from `projects` dataset array, links to `p.repo` URL on enter), social page shortcuts, and theme toggle actions.
+* **Keyboard Navigation**: `ArrowDown`/`ArrowUp` shifts active index `sel`, `Enter` triggers active item callback, `Escape` closes the modal overlay. Reset query and reset `sel: 0` on modal open.
+* **Footer Hints**: Displays bottom hint row with font size `10px`, color `var(--dim)`, letter-spacing `.05em`, reading `↑↓ navigate`, `↵ select`, `esc close`.
+
+### 8. Nav sliding-ink indicator
+* **Component**: [Nav.tsx](src/components/layout/Nav.tsx) and class `.nav-ink`.
+* **Layout**: Underline absolute line at `bottom: -1px; height: 1px;`. Background `var(--accent)`, glow shadow `box-shadow: 0 0 6px var(--accent)`. Transitions `left .3s cubic-bezier(.16,1,.3,1), width .3s cubic-bezier(.16,1,.3,1)`.
+* **Behavior**: Checks scroll position backwards to identify active targets: `window.scrollY >= el.offsetTop - 220`. If active menu link exists, transitions ink `style.left` and `style.width` to link coordinates and sets `opacity: 1`, else sets `opacity: 0`.
+* **Scrolled Nav**: `nav` gets class `.scrolled` when `window.scrollY > 40`, transitioning border color to `var(--border)` and background to `rgba(8,8,8,.92)`.
+
+### 9. Marquee/Ticker
+* **Component**: [Marquee.tsx](src/components/ui/Marquee.tsx) and classes `.marquee-wrap`, `.marquee-track`, `.marquee-item`.
+* **Wrapper**: Overflow hidden, relative position, border top/bottom `1px solid var(--border)`, padding `13px 0`, background `var(--bg)`. Linear gradient side masks fade boundaries to transparent (`linear-gradient(90deg, var(--bg), transparent)` on left; `linear-gradient(-90deg, var(--bg), transparent)` on right).
+* **Track**: Horizontal flex track with doubled array `[...marqueeItems, ...marqueeItems]` to loop seamlessly. Animates sideways: `marquee 32s linear infinite`.
+* **Hover Interaction**: Pauses track scrolling on mouse hover: `.marquee-wrap:hover .marquee-track { animation-play-state: paused; }`.
+
+### 10. Entrance Animation Vocabulary
+* **Component**: [FadeIn.tsx](src/components/ui/FadeIn.tsx) and keyframes `hero-in`.
+* **Standard FadeIn Wrapper**: Framer motion viewport trigger (`once: true, margin: "-40px"`), animates `opacity: 0 ➔ 1` and translates `y: 40px ➔ 0` over `.9s` with easing `[.16, 1, .3, 1]`.
+* **Staggered Hero Sequence**: CSS animation delays using keyframe `hero-in` (fades in and translates `translateY(20px)` to `none` over `.8s` duration, both directions):
+  * `.hero-el-1`: delay `.05s`
+  * `.hero-el-2`: delay `.15s`
+  * `.hero-el-3`: delay `.3s`
+  * `.hero-el-4`: delay `.5s`
+  * `.hero-el-5`: delay `.7s`
+  * `.hero-el-6`: delay `.9s`
+  * `.hero-el-7`: delay `1.1s`
+
+### 11. Keyframe Catalog
+* `shimmer` (`6s ease-in-out infinite`): Animates text linear-gradient positions to create moving shine highlights.
+* `pulse-dot` (`2s infinite`): Cycles active state pill scales `1.0 to 1.4` and shifts opacity.
+* `blink` (`0.7s infinite`): Blinks cursor pipe blocks in typewriter prompts.
+* `scroll-line` (`2s ease-in-out infinite`): Animates scroll arrow icon opacities.
+* `rotate-ring` (`4s linear infinite`): Spins conic-gradient borders on focus elements and avatar borders.
+* `marquee` (`32s linear infinite`): Translates horizontal ticker tracks leftward by `-50%`.
+* `om1` (`22s ease-in-out infinite alternate`): Translates top-left radial background orb across coordinate offsets.
+* `om2` (`27s ease-in-out infinite alternate`): Translates bottom-right radial background orb across coordinate offsets.
+* `om3` (`32s ease-in-out infinite alternate`): Scales center radial background orb `1.0 to 1.45`.
+* `hero-in`: Slides hero element groups upward from `translateY(20px)` and fades in opacity.
