@@ -97,8 +97,8 @@
   grid-template-columns: 4fr 6fr;
   gap: 56px;
   align-items: stretch;
-  min-height: 390px;
-  padding: 36px 48px;
+  min-height: 400px;
+  padding: 44px 48px;
   position: relative;
   border-radius: 20px;
   box-sizing: border-box;
@@ -215,11 +215,11 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  padding-top: 100px; /* Aligns content closely below the constellation nodes */
   height: 100%;
   position: relative;
   z-index: 10;
   box-sizing: border-box;
+  gap: 16px;
 }
 
 .proto-identity-content {
@@ -277,17 +277,15 @@
 
 /* Upper Visual Zone inside Glass Surface (Feathered/faded edges) */
 .proto-identity-visual-zone {
-  position: absolute;
-  top: -48px;
-  left: -48px;
-  right: -48px;
-  height: var(--proto-visual-height);
+  position: relative;
+  width: 100%;
+  height: 165px;
   z-index: 1;
   pointer-events: none;
   overflow: hidden;
   opacity: var(--proto-visual-opacity);
-  mask-image: radial-gradient(ellipse at 50% 30%, black 45%, transparent 95%);
-  -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 45%, transparent 95%);
+  mask-image: radial-gradient(ellipse at 50% 50%, black 50%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 50%, #000 50%, transparent 100%);
 }
 
 .proto-identity-visual-zone svg {
@@ -330,10 +328,11 @@
 .proto-story-panel {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   position: relative;
   z-index: 10;
   box-sizing: border-box;
+  padding-top: 10px;
 }
 
 .proto-block-story {
@@ -344,11 +343,11 @@
 
 /* Vertical gaps between sections of right column */
 .proto-story-gap-sm {
-  height: 24px;
+  height: 32px;
 }
 
 .proto-story-gap-lg {
-  height: 32px;
+  height: 36px;
 }
 
 .proto-story-label {
