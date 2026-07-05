@@ -509,6 +509,27 @@
   z-index: 5;
 }
 
+/* Grid Card Upper Visual Zone */
+.proto-grid-card-visual-zone {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 120px;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0.3;
+  mask-image: linear-gradient(to bottom, black 20%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 20%, transparent 100%);
+}
+
+.proto-grid-card-visual-zone svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 /* Responsive constraints */
 @media (max-width: 768px) {
   .proto-row {
