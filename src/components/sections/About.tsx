@@ -9,7 +9,13 @@ export default function About() {
   return (
     <section id="about" className="section">
       <div className="section-inner">
-        <motion.div initial="hidden" whileInView="show" viewport={{once:true,margin:"-40px"}} variants={fi} style={{textAlign:"center",marginBottom:56}}>
+        <motion.div
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, margin: "-40px" }}
+          variants={fi}
+          style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", marginBottom: 56 }}
+        >
           <div className="section-eyebrow">// 01 — About</div>
           <h2 className="section-title">Who I <em>Am</em></h2>
         </motion.div>

@@ -28,7 +28,7 @@ export default function Projects() {
           whileInView="show"
           viewport={{ once: true, margin: "-40px" }}
           variants={headerVariants}
-          style={{ textAlign: "center", marginBottom: "80px" }}
+          style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", marginBottom: "80px" }}
         >
           <div className="section-eyebrow">// SELECTED WORK</div>
           <h2 className="section-title">

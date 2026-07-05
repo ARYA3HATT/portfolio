@@ -1,28 +1,48 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { meta } from "@/data";
 
 export default function Hero() {
   const [text, setText] = useState("");
-  const state = useRef({ pi:0, ci:0, del:false });
 
   useEffect(() => {
-    let t: ReturnType<typeof setTimeout>;
+    let isMounted = true;
+    let pi = 0;
+    let ci = 0;
+    let isDeleting = false;
+    let timeoutId: any;
+
     const tick = () => {
-      const { pi, ci, del } = state.current;
-      const ph = meta.roles[pi];
-      if (!del) {
-        const next = ci+1; setText(ph.slice(0,next));
-        if (next===ph.length) { state.current.del=true; t=setTimeout(tick,1800); }
-        else { state.current.ci=next; t=setTimeout(tick,88); }
+      if (!isMounted) return;
+      const fullText = meta.roles[pi];
+      
+      if (!isDeleting) {
+        setText(fullText.substring(0, ci + 1));
+        ci++;
+        if (ci === fullText.length) {
+          isDeleting = true;
+          timeoutId = setTimeout(tick, 1800); // Hold full text
+        } else {
+          timeoutId = setTimeout(tick, 88);
+        }
       } else {
-        const next = ci-1; setText(ph.slice(0,next));
-        if (next===0) { state.current.del=false; state.current.pi=(pi+1)%meta.roles.length; state.current.ci=0; t=setTimeout(tick,120); }
-        else { state.current.ci=next; t=setTimeout(tick,48); }
+        setText(fullText.substring(0, ci - 1));
+        ci--;
+        if (ci === 0) {
+          isDeleting = false;
+          pi = (pi + 1) % meta.roles.length;
+          timeoutId = setTimeout(tick, 500); // Pause before next word
+        } else {
+          timeoutId = setTimeout(tick, 48);
+        }
       }
     };
-    t = setTimeout(tick, 900);
-    return () => clearTimeout(t);
+
+    timeoutId = setTimeout(tick, 500);
+    return () => {
+      isMounted = false;
+      clearTimeout(timeoutId);
+    };
   }, []);
 
   return (
@@ -46,7 +66,7 @@ export default function Hero() {
         </div>
 
         <p className="hero-el-5" style={{maxWidth:460,margin:"0 auto 40px",color:"var(--muted)",fontSize:14,lineHeight:1.9}}>
-          I build LLM &amp; RAG systems, applied-ML models, and agentic AI pipelines — as an AI/ML Engineer and Data Scientist. First-author on an IEEE paper (under review) on on-device RAG, with production-minded ML work spanning anomaly detection, trading signals, and multi-agent systems.
+          I build LLM &amp; RAG systems, applied-ML models, and agentic AI pipelines. First-author on an IEEE paper (under review) on on-device RAG, with ML work spanning anomaly detection, trading signals, and multi-agent systems.
         </p>
 
         <div className="hero-el-6" style={{display:"flex",gap:12,justifyContent:"center",flexWrap:"wrap"}}>
