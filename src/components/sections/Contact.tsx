@@ -26,30 +26,30 @@ export default function Contact() {
         </motion.div>
 
         <motion.div initial="hidden" whileInView="show" viewport={{once:true,margin:"-40px"}} variants={fi} style={{transitionDelay:".1s"}}>
-          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:24,maxWidth:960,margin:"0 auto"}}>
+          <div style={{display:"flex",flexWrap:"wrap",gap:24,justifyContent:"center",maxWidth:960,margin:"0 auto"}}>
             {/* Glass Card 1: Email */}
-            <a href="mailto:priyanshubajpai101@gmail.com" className="glass-card" style={{textDecoration:"none",display:"block",padding:24,position:"relative",overflow:"hidden",borderRadius:"12px"}}>
+            <a href="mailto:priyanshubajpai101@gmail.com" className="glass-card" style={{textDecoration:"none",display:"block",padding:24,position:"relative",overflow:"hidden",borderRadius:"12px",flex:"1 1 220px",maxWidth:"280px"}}>
               <div style={{fontSize:10,letterSpacing:".14em",textTransform:"uppercase",color:"var(--dim)",marginBottom:6}}>Email</div>
               <div style={{fontFamily:"'Syne',sans-serif",fontWeight:700,fontSize:13,color:"var(--text2)",lineHeight:1.3,wordBreak:"break-all"}}>priyanshubajpai101@gmail.com</div>
               <span className="contact-arr" style={{display:"block",marginTop:16,textAlign:"right",fontSize:13,color:"var(--muted)"}}>↗</span>
             </a>
             
             {/* Glass Card 2: LinkedIn */}
-            <a href={meta.linkedin} target="_blank" rel="noopener noreferrer" className="glass-card" style={{textDecoration:"none",display:"block",padding:24,position:"relative",overflow:"hidden",borderRadius:"12px"}}>
+            <a href={meta.linkedin} target="_blank" rel="noopener noreferrer" className="glass-card" style={{textDecoration:"none",display:"block",padding:24,position:"relative",overflow:"hidden",borderRadius:"12px",flex:"1 1 220px",maxWidth:"280px"}}>
               <div style={{fontSize:10,letterSpacing:".14em",textTransform:"uppercase",color:"var(--dim)",marginBottom:6}}>LinkedIn</div>
               <div style={{fontFamily:"'Syne',sans-serif",fontWeight:700,fontSize:13,color:"var(--text2)",lineHeight:1.3}}>priyanshu-bajpai</div>
               <span className="contact-arr" style={{display:"block",marginTop:16,textAlign:"right",fontSize:13,color:"var(--muted)"}}>↗</span>
             </a>
 
             {/* Glass Card 3: GitHub */}
-            <a href={meta.github} target="_blank" rel="noopener noreferrer" className="glass-card" style={{textDecoration:"none",display:"block",padding:24,position:"relative",overflow:"hidden",borderRadius:"12px"}}>
+            <a href={meta.github} target="_blank" rel="noopener noreferrer" className="glass-card" style={{textDecoration:"none",display:"block",padding:24,position:"relative",overflow:"hidden",borderRadius:"12px",flex:"1 1 220px",maxWidth:"280px"}}>
               <div style={{fontSize:10,letterSpacing:".14em",textTransform:"uppercase",color:"var(--dim)",marginBottom:6}}>GitHub</div>
               <div style={{fontFamily:"'Syne',sans-serif",fontWeight:700,fontSize:13,color:"var(--text2)",lineHeight:1.3}}>ARYA3HATT</div>
               <span className="contact-arr" style={{display:"block",marginTop:16,textAlign:"right",fontSize:13,color:"var(--muted)"}}>↗</span>
             </a>
 
             {/* Glass Card 4: Résumé */}
-            <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="glass-card" style={{textDecoration:"none",display:"block",padding:24,position:"relative",overflow:"hidden",borderRadius:"12px"}}>
+            <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="glass-card" style={{textDecoration:"none",display:"block",padding:24,position:"relative",overflow:"hidden",borderRadius:"12px",flex:"1 1 220px",maxWidth:"280px"}}>
               <div style={{fontSize:10,letterSpacing:".14em",textTransform:"uppercase",color:"var(--dim)",marginBottom:6}}>Résumé</div>
               <div style={{fontFamily:"'Syne',sans-serif",fontWeight:700,fontSize:13,color:"var(--text2)",lineHeight:1.3}}>Download PDF</div>
               <span className="contact-arr" style={{display:"block",marginTop:16,textAlign:"right",fontSize:13,color:"var(--muted)"}}>↗</span>

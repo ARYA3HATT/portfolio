@@ -13,7 +13,7 @@ export const about = {
   bio: [
     "I'm an AI/ML Engineer and Data Scientist. I build LLM and RAG systems, applied-ML models, and agentic AI pipelines — and I care most about work that actually ships and holds up under real constraints, not demos.",
     "My projects span an air-gapped, on-device RAG system for vulnerability assessment (the subject of an IEEE paper currently under review), fault-tolerant multi-agent orchestration, imbalanced-data anomaly detection, and market-sentiment modeling. Security is a domain I've applied ML to — not my identity.",
-    "Sometimes you have to run before you can walk. I move fast, learn in motion, and optimize relentlessly. I'm looking for AI/ML and Data Science roles where I can contribute from day one."
+    "Like Tony Stark said — sometimes you gotta run before you can walk. I move fast, learn in motion, and optimize relentlessly. I'm looking for AI/ML and Data Science roles where I can contribute from day one."
   ],
   approach: "Build first, optimise relentlessly — ship things that actually work in the real world",
   learning: ["Agentic AI", "LLM Systems", "Workflow Automation", "Applied ML"],

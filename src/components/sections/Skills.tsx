@@ -25,7 +25,6 @@ export default function Skills() {
               <button key={s.id} onClick={()=>setActive(s.id)}
                 style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"11px 14px",fontSize:12,textAlign:"left",cursor:"pointer",background:"transparent",border:"none",borderLeft:`2px solid ${active===s.id?"var(--accent)":"transparent"}`,backgroundColor:active===s.id?"rgba(255,255,255,.03)":"transparent",color:active===s.id?"var(--text)":"var(--muted)",transition:"all .2s",fontFamily:"'DM Mono',monospace"}}>
                 <span>{s.label}</span>
-                <span style={{fontSize:10,padding:"2px 6px",borderRadius:8,background:active===s.id?"#0d1133":"var(--bg3)",color:active===s.id?"#7799ff":"var(--dim)"}}>{s.chips.length}</span>
               </button>
             ))}
           </motion.div>
