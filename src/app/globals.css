@@ -703,3 +703,484 @@ body {
 
 /* Grain less visible in light mode */
 [data-theme="light"] .grain-el { opacity: .1; }
+
+/* ── FLAGSHIP ROWS VISUAL SYSTEM ── */
+:root {
+  --proto-row-gap: 120px;
+  --proto-blur: 12px;
+  --proto-translate-x: 40px;
+  
+  /* Dark theme glass pane alpha configurations */
+  --proto-gradient-color: 255, 255, 255;
+  --proto-alpha-card: 0.075;
+  --proto-alpha-mid: 0.045;
+  --proto-alpha-content: 0.022;
+
+  /* Tunable Chip & Connector configurations */
+  --proto-chip-padding: 6px 14px;
+  --proto-chip-radius: 14px;
+  --proto-chip-font-size: 11px;
+  --proto-connector-width: 16px;
+  --proto-connector-opacity: 0.25;
+
+  /* Tunable Visual Zone configurations */
+  --proto-visual-opacity: 0.45;
+  --proto-visual-height: 250px;
+}
+
+[data-theme="light"] {
+  /* Light theme glass pane alpha configurations (dark alpha) */
+  --proto-gradient-color: 12, 16, 38;
+  --proto-alpha-card: 0.055;
+  --proto-alpha-mid: 0.03;
+  --proto-alpha-content: 0.015;
+}
+
+/* Flagship Lit Glass Row Container */
+.proto-row {
+  display: grid;
+  grid-template-columns: 4fr 6fr;
+  gap: 56px;
+  align-items: stretch;
+  min-height: 460px;
+  padding: 48px;
+  position: relative;
+  border-radius: 20px;
+  box-sizing: border-box;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.proto-row-rev {
+  grid-template-columns: 6fr 4fr;
+}
+
+/* Surface Lift Hover Effect */
+.proto-row:hover {
+  transform: translateY(-3px);
+}
+
+.proto-row:hover .proto-pane-fill {
+  opacity: 1.2;
+}
+
+.proto-row:hover .proto-pane-glow {
+  opacity: 1.0;
+}
+
+/* Unified Glass Pane Backing */
+.proto-glass-pane {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  backdrop-filter: blur(var(--proto-blur));
+  -webkit-backdrop-filter: blur(var(--proto-blur));
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Feathers ONLY the far content edge, card side maintains soft rounded border */
+.proto-glass-pane-left {
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+  mask-image: linear-gradient(to right, black 0%, black 75%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 75%, transparent 100%);
+}
+
+.proto-glass-pane-right {
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+  mask-image: linear-gradient(to left, black 0%, black 75%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to left, #000 0%, #000 75%, transparent 100%);
+}
+
+[data-theme="light"] .proto-glass-pane-left,
+[data-theme="light"] .proto-glass-pane-right {
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.5);
+}
+
+/* Base Gradient Fill Layer */
+.proto-pane-fill {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  transition: opacity 0.3s ease;
+  opacity: 0.95;
+}
+
+.proto-pane-fill-left {
+  background: linear-gradient(
+    to right,
+    rgba(var(--proto-gradient-color), var(--proto-alpha-card)) 0%,
+    rgba(var(--proto-gradient-color), var(--proto-alpha-mid)) 50%,
+    rgba(var(--proto-gradient-color), var(--proto-alpha-content)) 100%
+  );
+}
+
+.proto-pane-fill-right {
+  background: linear-gradient(
+    to left,
+    rgba(var(--proto-gradient-color), var(--proto-alpha-card)) 0%,
+    rgba(var(--proto-gradient-color), var(--proto-alpha-mid)) 50%,
+    rgba(var(--proto-gradient-color), var(--proto-alpha-content)) 100%
+  );
+}
+
+/* Radial Glow Layer (Inside the glass surface) */
+.proto-pane-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  transition: opacity 0.3s ease;
+  opacity: 0.7;
+}
+
+.proto-pane-glow-row1 {
+  background: radial-gradient(circle at 22% 28%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 62%);
+}
+
+.proto-pane-glow-row2 {
+  background: radial-gradient(circle at 78% 25%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 62%);
+}
+
+.proto-pane-glow-row3 {
+  background: radial-gradient(circle at 25% 22%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 62%);
+}
+
+/* Tactile Grain Overlay */
+.proto-pane-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  opacity: 0.02;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Left Panel - Identity Layout */
+.proto-identity-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end; /* Anchor at the bottom of the panel */
+  height: 100%;
+  position: relative;
+  z-index: 10;
+  box-sizing: border-box;
+}
+
+.proto-identity-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.proto-name-hero {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.proto-tagline {
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.proto-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.proto-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 6px;
+}
+
+.proto-paper-link {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.proto-paper-link:hover {
+  color: var(--text);
+  border-color: var(--text);
+}
+
+/* Upper Visual Zone inside Glass Surface (Feathered/faded edges) */
+.proto-identity-visual-zone {
+  position: absolute;
+  top: -48px;
+  left: -48px;
+  right: -48px;
+  height: var(--proto-visual-height);
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: var(--proto-visual-opacity);
+  mask-image: radial-gradient(ellipse at 50% 30%, black 45%, transparent 95%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 45%, transparent 95%);
+}
+
+.proto-identity-visual-zone svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Right Panel - Story layout */
+.proto-story-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  z-index: 10;
+  box-sizing: border-box;
+}
+
+.proto-block-story {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Vertical gaps between sections of right column */
+.proto-story-gap-sm {
+  height: 40px;
+}
+
+.proto-story-gap-lg {
+  height: 52px;
+}
+
+.proto-story-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--dim);
+}
+
+.proto-story-overview {
+  font-family: 'DM Mono', monospace;
+  font-size: 15px;
+  color: var(--text2);
+  line-height: 1.95;
+}
+
+/* Redesigned Tech Stack Chips with Non-Directional Connector Lines */
+.proto-tech-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 0;
+  position: relative;
+}
+
+.proto-tech-item-wrapper {
+  display: flex;
+  align-items: center;
+}
+
+.proto-tech-chip {
+  padding: var(--proto-chip-padding);
+  background: rgba(var(--proto-gradient-color), 0.045);
+  border: 1px solid var(--border);
+  border-radius: var(--proto-chip-radius);
+  font-family: 'DM Mono', monospace;
+  font-size: var(--proto-chip-font-size);
+  color: var(--text2);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.proto-tech-icon {
+  flex-shrink: 0;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+}
+
+.proto-tech-name {
+  font-family: 'DM Mono', monospace;
+  font-size: var(--proto-chip-font-size);
+  color: var(--text2);
+  line-height: 1;
+}
+
+.proto-tech-connector {
+  height: 1px;
+  width: var(--proto-connector-width);
+  background-color: var(--accent);
+  opacity: var(--proto-connector-opacity);
+  flex-shrink: 0;
+  display: block;
+}
+
+/* Payoff block results crescendo */
+.proto-crescendo-container {
+  display: flex;
+  gap: 64px;
+}
+
+.proto-metric-box {
+  display: flex;
+  flex-direction: column;
+}
+
+.proto-metric-value {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 42px;
+  line-height: 1;
+  color: var(--text);
+}
+
+.proto-metric-lbl {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--dim);
+  margin-top: 4px;
+}
+
+/* Payoff block Core Idea */
+.proto-core-idea-box {
+  border-left: 2px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  padding-left: 20px;
+}
+
+.proto-core-idea-text {
+  font-family: 'DM Mono', monospace;
+  font-size: 17px;
+  color: var(--text2);
+  line-height: 1.7;
+}
+
+/* Coherence grid cards list */
+.proto-grid-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  width: 100%;
+  margin-top: 48px;
+}
+
+.proto-grid-card {
+  position: relative;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 200px;
+  border-radius: 20px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.proto-grid-card .proto-glass-pane {
+  border-radius: 20px;
+}
+
+.proto-grid-card-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--text);
+  position: relative;
+  z-index: 5;
+}
+
+.proto-grid-card-desc {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+  flex: 1;
+  position: relative;
+  z-index: 5;
+}
+
+.proto-grid-card-tech {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  position: relative;
+  z-index: 5;
+}
+
+/* Grid Card Upper Visual Zone */
+.proto-grid-card-visual-zone {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 120px;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0.3;
+  mask-image: linear-gradient(to bottom, black 20%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 20%, transparent 100%);
+}
+
+.proto-grid-card-visual-zone svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Responsive constraints */
+@media (max-width: 768px) {
+  .proto-row {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding: 36px 28px;
+    min-height: auto;
+  }
+  
+  .proto-row-rev {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .proto-identity-panel {
+    justify-content: flex-start;
+    height: auto;
+    margin-bottom: 20px;
+  }
+  
+  .proto-crescendo-container {
+    gap: 32px;
+  }
+  
+  .proto-grid-strip {
+    grid-template-columns: 1fr;
+  }
+  
+  .proto-glass-pane-left,
+  .proto-glass-pane-right {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .proto-identity-visual-zone {
+    height: 180px;
+  }
+}
+
