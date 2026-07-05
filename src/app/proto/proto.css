@@ -285,8 +285,8 @@
   pointer-events: none;
   overflow: hidden;
   opacity: var(--proto-visual-opacity);
-  mask-image: radial-gradient(ellipse at top, black 25%, transparent 75%);
-  -webkit-mask-image: radial-gradient(ellipse at top, #000 25%, transparent 75%);
+  mask-image: radial-gradient(ellipse at 50% 30%, black 45%, transparent 95%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 45%, transparent 95%);
 }
 
 .proto-identity-visual-zone svg {

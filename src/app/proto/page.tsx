@@ -213,16 +213,16 @@ function Version2Vis({ id, name }: { id: string; name: string }) {
   const seed = getHash(id + name);
   const rand = createPrng(seed);
   
-  const nodesCount = 18;
+  const nodesCount = 22;
   const nodes: { x: number; y: number; r: number; opacity: number; isHub: boolean }[] = [];
   
   for (let i = 0; i < nodesCount; i++) {
     nodes.push({
-      x: 35 + rand() * 330,
+      x: 40 + rand() * 320,
       y: 25 + rand() * 135,
-      r: 1.5 + rand() * 2.0,
-      opacity: 0.2 + rand() * 0.4,
-      isHub: i < 3, // make first 3 nodes hubs
+      r: 1.5 + rand() * 2.5,
+      opacity: 0.5 + rand() * 0.3, // ranges 0.5 to 0.8
+      isHub: i < 4, // 4 hub nodes
     });
   }
 
@@ -233,8 +233,8 @@ function Version2Vis({ id, name }: { id: string; name: string }) {
       const n1 = nodes[i];
       const n2 = nodes[j];
       const dist = Math.hypot(n1.x - n2.x, n1.y - n2.y);
-      if (dist < 72) {
-        const opacity = (1.0 - dist / 72) * 0.15;
+      if (dist < 85) {
+        const opacity = 0.25 + (1.0 - dist / 85) * 0.15; // ranges 0.25 to 0.4
         connections.push(
           <line
             key={`${i}-${j}`}
@@ -243,7 +243,7 @@ function Version2Vis({ id, name }: { id: string; name: string }) {
             x2={n2.x}
             y2={n2.y}
             stroke="var(--accent)"
-            strokeWidth="1"
+            strokeWidth="1.2"
             opacity={opacity}
           />
         );
@@ -253,32 +253,49 @@ function Version2Vis({ id, name }: { id: string; name: string }) {
 
   return (
     <svg viewBox="0 0 400 185" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" className="w-full h-full">
-      <g opacity=".8">
+      <defs>
+        <radialGradient id={`v2-glow-${id}`} cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.35" />
+          <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      
+      {/* Background glow pool */}
+      <circle cx="200" cy="92" r="140" fill={`url(#v2-glow-${id})`} />
+      
+      <g>
         {connections}
-        {nodes.map((node, i) => (
-          <g key={i}>
-            {node.isHub && (
+        {nodes.map((node, i) => {
+          const nodeColor = node.isHub 
+            ? "color-mix(in srgb, var(--accent) 70%, var(--text))" 
+            : "var(--accent)";
+          
+          return (
+            <g key={i}>
+              {node.isHub && (
+                <circle
+                  cx={node.x}
+                  cy={node.y}
+                  r={node.r + 5}
+                  fill="none"
+                  stroke="var(--accent)"
+                  strokeWidth="1"
+                  opacity={0.35}
+                >
+                  <animate attributeName="r" values={`${node.r + 2};${node.r + 8};${node.r + 2}`} dur="3s" repeatCount="indefinite" />
+                  <animate attributeName="opacity" values="0.35;0.1;0.35" dur="3s" repeatCount="indefinite" />
+                </circle>
+              )}
               <circle
                 cx={node.x}
                 cy={node.y}
-                r={node.r + 4}
-                fill="none"
-                stroke="var(--accent)"
-                strokeWidth="0.75"
-                opacity={node.opacity * 0.3}
-              >
-                <animate attributeName="r" values={`${node.r + 2};${node.r + 6};${node.r + 2}`} dur="3s" repeatCount="indefinite" />
-              </circle>
-            )}
-            <circle
-              cx={node.x}
-              cy={node.y}
-              r={node.isHub ? node.r + 1.2 : node.r}
-              fill="var(--accent)"
-              opacity={node.isHub ? node.opacity + 0.3 : node.opacity}
-            />
-          </g>
-        ))}
+                r={node.isHub ? node.r + 1.5 : node.r}
+                fill={nodeColor}
+                opacity={node.isHub ? 0.9 : node.opacity}
+              />
+            </g>
+          );
+        })}
       </g>
     </svg>
   );
@@ -353,7 +370,7 @@ function ProjectRow({
       {!isRev ? (
         <div className="proto-identity-panel">
           {/* Upper Visual Zone */}
-          <div className="proto-identity-visual-zone">
+          <div className="proto-identity-visual-zone" style={{ opacity: visualVersion === 2 ? 0.95 : 0.6 }}>
             {visualVersion === 1 ? (
               <Version1Vis id={project.id} />
             ) : (
@@ -444,7 +461,7 @@ function ProjectRow({
         /* Right Identity Panel for Right-Aligned Rows */
         <div className="proto-identity-panel">
           {/* Upper Visual Zone */}
-          <div className="proto-identity-visual-zone">
+          <div className="proto-identity-visual-zone" style={{ opacity: visualVersion === 2 ? 0.95 : 0.6 }}>
             {visualVersion === 1 ? (
               <Version1Vis id={project.id} />
             ) : (
