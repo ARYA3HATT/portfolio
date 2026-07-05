@@ -1,4 +1,4 @@
-/* ── PROTO CSS V2 ── */
+/* ── PROTO CSS V3 ── */
 
 :root {
   --proto-row-gap: 120px;
@@ -10,6 +10,13 @@
   --proto-alpha-card: 0.075;
   --proto-alpha-mid: 0.045;
   --proto-alpha-content: 0.022;
+
+  /* Tunable Chip & Connector configurations */
+  --proto-chip-padding: 6px 14px;
+  --proto-chip-radius: 14px;
+  --proto-chip-font-size: 11px;
+  --proto-connector-width: 16px;
+  --proto-connector-opacity: 0.25;
 }
 
 [data-theme="light"] {
@@ -303,45 +310,55 @@
   line-height: 1.95;
 }
 
-/* Connected Architecture Node Chips */
-.proto-nodes-container {
+/* Redesigned Tech Stack Chips with Non-Directional Connector Lines */
+.proto-tech-container {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 0;
+  position: relative;
 }
 
-.proto-node-chip {
-  padding: 6px 14px;
+.proto-tech-item-wrapper {
+  display: flex;
+  align-items: center;
+}
+
+.proto-tech-chip {
+  padding: var(--proto-chip-padding);
   background: rgba(var(--proto-gradient-color), 0.045);
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: var(--proto-chip-radius);
   font-family: 'DM Mono', monospace;
-  font-size: 11px;
+  font-size: var(--proto-chip-font-size);
   color: var(--text2);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   white-space: nowrap;
 }
 
-.proto-node-line {
-  height: 1px;
-  width: 20px;
-  background-color: var(--accent);
-  opacity: 0.65;
+.proto-tech-icon {
   flex-shrink: 0;
-}
-
-/* Tech Stack items plain text middot tint */
-.proto-tech-items {
-  font-family: 'DM Mono', monospace;
-  font-size: 13px;
   color: var(--muted);
-  line-height: 1.5;
+  display: flex;
+  align-items: center;
 }
 
-.proto-middot-tint {
-  color: var(--accent);
-  opacity: 0.45;
-  font-weight: bold;
+.proto-tech-name {
+  font-family: 'DM Mono', monospace;
+  font-size: var(--proto-chip-font-size);
+  color: var(--text2);
+  line-height: 1;
+}
+
+.proto-tech-connector {
+  height: 1px;
+  width: var(--proto-connector-width);
+  background-color: var(--accent);
+  opacity: var(--proto-connector-opacity);
+  flex-shrink: 0;
+  display: block;
 }
 
 /* Payoff block results crescendo */

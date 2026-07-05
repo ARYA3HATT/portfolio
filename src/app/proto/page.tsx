@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { motion } from "framer-motion";
+import * as si from "simple-icons";
 import Background from "@/components/ui/Background";
 import "./proto.css";
 
@@ -12,12 +13,102 @@ interface ProtoProject {
   tagline: string;
   status: string;
   desc: string;
-  archNodes?: string[];
   stack: string[];
   repo: string;
   paper?: string;
   results?: { val: string; label: string }[];
   coreIdea?: string;
+}
+
+// Map tech names to simple-icons SVG path details
+const getIconPath = (tech: string): string => {
+  const normalized = tech.toLowerCase().replace(/[^a-z0-9]/g, "");
+  let mappedKey = "";
+  
+  if (normalized === "python") mappedKey = "siPython";
+  else if (normalized === "langchain") mappedKey = "siLangchain";
+  else if (normalized === "langgraph") mappedKey = "siLanggraph";
+  else if (normalized === "fastapi") mappedKey = "siFastapi";
+  else if (normalized === "celery") mappedKey = "siCelery";
+  else if (normalized === "redis") mappedKey = "siRedis";
+  else if (normalized === "scikitlearn") mappedKey = "siScikitlearn";
+  else if (normalized === "pandas") mappedKey = "siPandas";
+  else if (normalized === "docker") mappedKey = "siDocker";
+  else if (normalized === "pytorch") mappedKey = "siPytorch";
+
+  if (mappedKey && (si as any)[mappedKey]) {
+    return (si as any)[mappedKey].path;
+  }
+  
+  // Generic outlined/filled diamond glyph path
+  return "M12 3L3 12l9 9 9-9z";
+};
+
+// Custom TechStack component with ResizeObserver offset wrap check
+function TechStack({ stack }: { stack: string[] }) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [wrappedIndices, setWrappedIndices] = useState<Set<number>>(new Set());
+
+  useEffect(() => {
+    const checkWrap = () => {
+      if (!containerRef.current) return;
+      const children = Array.from(containerRef.current.children) as HTMLElement[];
+      const newWrapped = new Set<number>();
+
+      for (let i = 0; i < children.length - 1; i++) {
+        const current = children[i];
+        const next = children[i + 1];
+        if (current && next && current.offsetTop !== next.offsetTop) {
+          newWrapped.add(i); // hide connector before next chip
+        }
+      }
+      setWrappedIndices(newWrapped);
+    };
+
+    checkWrap();
+
+    if (typeof ResizeObserver !== "undefined") {
+      const observer = new ResizeObserver(checkWrap);
+      if (containerRef.current) observer.observe(containerRef.current);
+      return () => observer.disconnect();
+    } else {
+      window.addEventListener("resize", checkWrap);
+      return () => window.removeEventListener("resize", checkWrap);
+    }
+  }, [stack]);
+
+  return (
+    <div ref={containerRef} className="proto-tech-container">
+      {stack.map((item, idx) => {
+        const path = getIconPath(item);
+        return (
+          <div key={item} className="proto-tech-item-wrapper">
+            {idx > 0 && (
+              <span
+                className="proto-tech-connector"
+                style={{
+                  visibility: wrappedIndices.has(idx - 1) ? "hidden" : "visible",
+                }}
+              />
+            )}
+            <div className="proto-tech-chip">
+              <span className="proto-tech-icon">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="14"
+                  height="14"
+                  fill="currentColor"
+                >
+                  <path d={path} />
+                </svg>
+              </span>
+              <span className="proto-tech-name">{item}</span>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
 }
 
 export default function ProtoPage() {
@@ -34,14 +125,13 @@ export default function ProtoPage() {
     setTheme(nextTheme);
   };
 
-  // Mock data for Prototype v2 Flagship Rows
+  // Mock data for Prototype v3 Flagship Rows
   const row1Project: ProtoProject = {
     num: "01",
     name: "RAG-Powered VAPT Analyst Agent",
     tagline: "Zero-egress security assessment on local LLMs",
     status: "Research · paper under review",
     desc: "An air-gapped, zero-egress agent that automates vulnerability assessment using local LLMs. It maps pentest scan inputs to the right vulnerability contexts over OWASP Top-10 and NVD/CVE data, then emits structured JSON audit reports — entirely offline on edge hardware.",
-    archNodes: ["Scan", "Retrieval", "Context", "Local LLM", "JSON Report"],
     stack: ["Python", "LangChain", "ChromaDB", "Llama-3", "Gemma-2", "Sentence-Transformers", "FastAPI"],
     repo: "https://github.com/ARYA3HATT/sovereign-vapt-x-core",
     paper: "https://github.com/ARYA3HATT/sovereign-vapt-x-paper",
@@ -57,7 +147,6 @@ export default function ProtoPage() {
     tagline: "Fault-tolerant multimodal orchestration",
     status: "Production Prototype",
     desc: "A fault-tolerant multi-agent system that orchestrates multimodal content generation. A 7-node state machine moves work through research → strategy → generation → critique → packaging, with parallel critics and fallback chains.",
-    archNodes: ["Research", "Strategy", "Generation", "Critique", "Packaging"],
     stack: ["Python", "LangGraph", "FastAPI", "Celery", "Redis", "async"],
     repo: "https://github.com/ARYA3HATT/ai-creative-pipeline",
     coreIdea: "A LangGraph state machine where parallel VLM critics score generated assets and automatically retry the low-scoring ones through fallback chains — fault tolerance as a first-class design goal, not an afterthought.",
@@ -185,37 +274,14 @@ export default function ProtoPage() {
             </motion.div>
             <div className="proto-story-gap-sm" />
 
-            {/* 2. Architecture Nodes */}
-            {row1Project.archNodes && (
-              <motion.div variants={childVariants} className="proto-block-story">
-                <span className="proto-story-label">Architecture</span>
-                <div className="proto-nodes-container">
-                  {row1Project.archNodes.map((node, idx) => (
-                    <div key={node} style={{ display: "flex", alignItems: "center" }}>
-                      {idx > 0 && <span className="proto-node-line" />}
-                      <span className="proto-node-chip">{node}</span>
-                    </div>
-                  ))}
-                </div>
-              </motion.div>
-            )}
-            {row1Project.archNodes && <div className="proto-story-gap-sm" />}
-
-            {/* 3. Tech Stack */}
+            {/* 2. Tech Stack Chips */}
             <motion.div variants={childVariants} className="proto-block-story">
               <span className="proto-story-label">Tech Stack</span>
-              <p className="proto-tech-items">
-                {row1Project.stack.map((item, idx) => (
-                  <span key={item}>
-                    {idx > 0 && <span className="proto-middot-tint"> · </span>}
-                    {item}
-                  </span>
-                ))}
-              </p>
+              <TechStack stack={row1Project.stack} />
             </motion.div>
             <div className="proto-story-gap-lg" />
 
-            {/* 4a. Results Crescendo */}
+            {/* 3. Results Crescendo */}
             {row1Project.results && (
               <motion.div variants={childVariants} className="proto-block-story">
                 <span className="proto-story-label">Results</span>
@@ -255,37 +321,14 @@ export default function ProtoPage() {
             </motion.div>
             <div className="proto-story-gap-sm" />
 
-            {/* 2. Architecture Nodes */}
-            {row2Project.archNodes && (
-              <motion.div variants={childVariants} className="proto-block-story">
-                <span className="proto-story-label">Architecture</span>
-                <div className="proto-nodes-container">
-                  {row2Project.archNodes.map((node, idx) => (
-                    <div key={node} style={{ display: "flex", alignItems: "center" }}>
-                      {idx > 0 && <span className="proto-node-line" />}
-                      <span className="proto-node-chip">{node}</span>
-                    </div>
-                  ))}
-                </div>
-              </motion.div>
-            )}
-            {row2Project.archNodes && <div className="proto-story-gap-sm" />}
-
-            {/* 3. Tech Stack */}
+            {/* 2. Tech Stack Chips */}
             <motion.div variants={childVariants} className="proto-block-story">
               <span className="proto-story-label">Tech Stack</span>
-              <p className="proto-tech-items">
-                {row2Project.stack.map((item, idx) => (
-                  <span key={item}>
-                    {idx > 0 && <span className="proto-middot-tint"> · </span>}
-                    {item}
-                  </span>
-                ))}
-              </p>
+              <TechStack stack={row2Project.stack} />
             </motion.div>
             <div className="proto-story-gap-lg" />
 
-            {/* 4b. Core Idea payoff */}
+            {/* 3. Core Idea payoff */}
             {row2Project.coreIdea && (
               <motion.div variants={childVariants} className="proto-block-story">
                 <span className="proto-story-label">Core Idea</span>
@@ -366,21 +409,14 @@ export default function ProtoPage() {
             </motion.div>
             <div className="proto-story-gap-sm" />
 
-            {/* 2. Tech Stack */}
+            {/* 2. Tech Stack Chips */}
             <motion.div variants={childVariants} className="proto-block-story">
               <span className="proto-story-label">Tech Stack</span>
-              <p className="proto-tech-items">
-                {row3Project.stack.map((item, idx) => (
-                  <span key={item}>
-                    {idx > 0 && <span className="proto-middot-tint"> · </span>}
-                    {item}
-                  </span>
-                ))}
-              </p>
+              <TechStack stack={row3Project.stack} />
             </motion.div>
             <div className="proto-story-gap-lg" />
 
-            {/* 4a. Results Crescendo */}
+            {/* 3. Results Crescendo */}
             {row3Project.results && (
               <motion.div variants={childVariants} className="proto-block-story">
                 <span className="proto-story-label">Results</span>
