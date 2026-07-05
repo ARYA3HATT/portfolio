@@ -17,6 +17,10 @@
   --proto-chip-font-size: 11px;
   --proto-connector-width: 16px;
   --proto-connector-opacity: 0.25;
+
+  /* Tunable Visual Zone configurations */
+  --proto-visual-opacity: 0.45;
+  --proto-visual-height: 250px;
 }
 
 [data-theme="light"] {
@@ -270,6 +274,57 @@
   border-color: var(--text);
 }
 
+/* Upper Visual Zone inside Glass Surface (Feathered/faded edges) */
+.proto-identity-visual-zone {
+  position: absolute;
+  top: -48px;
+  left: -48px;
+  right: -48px;
+  height: var(--proto-visual-height);
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: var(--proto-visual-opacity);
+  mask-image: radial-gradient(ellipse at top, black 25%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at top, #000 25%, transparent 75%);
+}
+
+.proto-identity-visual-zone svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Comparison Layout Section Divider Headers */
+.proto-compare-header {
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: var(--accent);
+  text-align: center;
+  margin: 80px 0 40px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.proto-compare-header::before,
+.proto-compare-header::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(
+    to right,
+    transparent,
+    color-mix(in srgb, var(--accent) 30%, transparent),
+    transparent
+  );
+  max-width: 120px;
+}
+
 /* Right Panel - Story layout */
 .proto-story-panel {
   display: flex;
@@ -486,5 +541,9 @@
   .proto-glass-pane-right {
     mask-image: none;
     -webkit-mask-image: none;
+  }
+
+  .proto-identity-visual-zone {
+    height: 180px;
   }
 }
