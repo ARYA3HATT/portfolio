@@ -68,86 +68,153 @@ export const skills: SkillTab[] = [
   },
 ];
 
-export type Project = {
-  id: string; num: string; cat: "ml"|"cyber"|"fs"|"data";
-  name: string; tagline: string; desc: string;
-  stack: string[]; repo: string; featured?: boolean;
-  color: string; // dominant accent colour for the card vis
-};
+export interface Project {
+  id: string;                       // unique slug
+  name: string;                     // display title
+  tagline: string;                  // one-line hook
+  tier: "flagship" | "grid";        // flagship = full row; grid = compact card
+  category: "genai" | "ml" | "data" | "cyber" | "fs";
+  status: string[];                 // one or more status chips (RAG has two)
+  overview: string;                 // 2-3 sentence overview
+  stack: string[];                  // technologies (render as monochrome icon chips)
+  results?: { value: string; label: string }[];  // RESULTS mode
+  coreIdea?: string;                // CORE IDEA mode (use results OR coreIdea, never both)
+  visualType: "retrieval-graph" | "pipeline-flow" | "scatter-outliers" | "series-line" | "decision-tree" | "generic";
+  repo: string;                     // primary GitHub URL
+  paper?: string;                   // optional secondary link
+}
 
 export const projects: Project[] = [
   {
-    id: "api-visualizer", num: "01", cat: "fs", featured: true,
-    name: "API Rate Limit Visualizer",
-    tagline: "Full-Stack · DevTools",
-    desc: "Stress tests any public API and streams live metrics via WebSockets. Up to 1000 concurrent requests with real-time p50/p95/p99 percentiles.",
-    stack: ["FastAPI","Celery","Redis","React","WebSockets"],
-    repo: "https://github.com/ARYA3HATT/api-rate-limit-visualizer",
-    color: "#4466ff",
+    id: "rag-vapt",
+    name: "RAG-Powered VAPT Analyst Agent",
+    tagline: "Zero-egress vulnerability assessment on local LLMs",
+    tier: "flagship",
+    category: "genai",
+    status: ["Research · IEEE paper under review", "Live · runnable pipeline"],
+    overview: "An air-gapped, zero-egress pipeline that automates vulnerability assessment entirely on local hardware — built for regulated environments (HIPAA, PCI-DSS, NIST SP 800-171) where scan data can't leave the network. It ingests Nmap telemetry, grounds analysis in a Parent-Child RAG layer over OWASP Top-10 (2025) and NVD/CVE data, and generates structured JSON audit reports via quantized local LLMs. The full system is runnable end-to-end; the research behind it is under peer review.",
+    stack: ["Python", "LangChain", "ChromaDB", "Ollama", "Llama-3 8B", "Gemma-2 9B", "Sentence-Transformers", "FastAPI"],
+    results: [
+      { value: "68.57%", label: "Hit Rate@3" },
+      { value: "0.433", label: "MRR" }
+    ],
+    visualType: "retrieval-graph",
+    repo: "https://github.com/ARYA3HATT/sovereign-vapt-x-core",
+    paper: "https://github.com/ARYA3HATT/sovereign-vapt-x-paper"
   },
   {
-    id: "adaptive-engine", num: "02", cat: "ml", featured: true,
-    name: "Adaptive Diagnostic Engine",
-    tagline: "Machine Learning · EdTech · AI",
-    desc: "AI-driven Computerized Adaptive Testing using 3PL Item Response Theory — the same framework as the real GRE. Maximum Fisher Information question selection, Newton-Raphson MLE ability updates, personalised study plans via Grok (xAI).",
-    stack: ["FastAPI","MongoDB","IRT / 3PL","xAI / Grok","CAT"],
-    repo: "https://github.com/ARYA3HATT/adaptive-diagnostic-engine",
-    color: "#9955ff",
+    id: "multi-agent-pipeline",
+    name: "Distributed Multi-Agent AI Content Pipeline",
+    tagline: "Fault-tolerant multimodal orchestration at scale",
+    tier: "flagship",
+    category: "genai",
+    status: ["Production Prototype"],
+    overview: "A production-hardened multi-agent system that orchestrates end-to-end marketing-creative generation — from DTC product research through multimodal asset synthesis. A 7-node LangGraph state machine coordinates research, strategy, prompt generation, image/video synthesis, parallel critique, and packaging, with strict error isolation and fallback chains at every stage.",
+    stack: ["Python", "LangGraph", "FastAPI", "Celery", "Redis", "async", "Together AI", "Crawl4AI"],
+    coreIdea: "A 7-node LangGraph state machine where the critic runs 7 VLM reviews in parallel and any asset scoring below threshold triggers an automatic prompt-mutation retry loop — with fault tolerance and graceful degradation to local fallbacks treated as first-class design goals, not afterthoughts.",
+    visualType: "pipeline-flow",
+    repo: "https://github.com/ARYA3HATT/ai-creative-pipeline"
   },
   {
-    id: "anomaly-detection", num: "03", cat: "ml", featured: true,
+    id: "energy-anomaly",
     name: "Energy Plant Anomaly Detection",
-    tagline: "Machine Learning · Competition",
-    desc: "Ana-Verse 2.0. XGBoost + LightGBM ensemble on 0.86% anomaly dataset with temporal feature engineering. Pushed F1 from 0.69 → 0.8113.",
-    stack: ["XGBoost","LightGBM","scikit-learn","Feature Engineering"],
-    repo: "https://github.com/ARYA3HATT/Energy_Plant_Anamoly_Detection",
-    color: "#ff6600",
+    tagline: "Finding 0.86% anomalies through temporal context",
+    tier: "flagship",
+    category: "ml",
+    status: ["Kaggle Competition"],
+    overview: "Sensor-based anomaly detection for energy plants on a severely imbalanced dataset (99.14% normal, 0.86% anomalies). Rather than classical outlier detection, the approach exploits the discovery that anomaly rates fluctuate up to 12x across operational cycles — engineering temporal and system-wide aggregation features that proved far more predictive than raw sensor values.",
+    stack: ["Python", "XGBoost", "LightGBM", "pandas", "scikit-learn"],
+    results: [
+      { value: "0.8113", label: "F1 Score" },
+      { value: "0.69→0.81", label: "Baseline Lift" }
+    ],
+    visualType: "scatter-outliers",
+    repo: "https://github.com/ARYA3HATT/Energy_Plant_Anamoly_Detection"
   },
   {
-    id: "trader-sentiment", num: "04", cat: "data",
-    name: "Trader Sentiment Analysis",
-    tagline: "Data Science · Finance",
-    desc: "Correlates Bitcoin's Fear/Greed Index with Hyperliquid trader performance. Full EDA, statistical testing, and ML pipeline for actionable trading signals.",
-    stack: ["Pandas","scikit-learn","SciPy","Seaborn"],
-    repo: "https://github.com/ARYA3HATT/trader-sentiment-analysis",
-    color: "#00cc88",
+    id: "trader-sentiment",
+    name: "Trader Behavior & Market-Sentiment Analysis",
+    tagline: "Sentiment-driven trading signals across 200K+ trades",
+    tier: "flagship",
+    category: "data",
+    status: ["Data Science"],
+    overview: "An end-to-end analysis of how crypto market sentiment (the Bitcoin Fear/Greed Index) drives trader behavior and performance on Hyperliquid, built for the Primetrade.ai data-science assignment. Spans data cleaning, statistical testing, behavioral segmentation, and a next-day profitability classifier — surfacing counter-cyclical patterns (traders systematically buy dips during fear) backed by significance testing.",
+    stack: ["Python", "scikit-learn", "pandas", "NumPy", "SciPy", "Matplotlib"],
+    results: [
+      { value: "0.89", label: "Avg Precision" },
+      { value: "p=0.0023", label: "Mann-Whitney" }
+    ],
+    visualType: "series-line",
+    repo: "https://github.com/ARYA3HATT/trader-sentiment-analysis"
   },
   {
-    id: "voice-recognition", num: "05", cat: "ml",
-    name: "Voice Recognition",
-    tagline: "Machine Learning · Audio",
-    desc: "Binary voice classification system using advanced ML. Optimized for real-time audio processing and scalable across large, diverse sample sets.",
-    stack: ["Python","Audio ML","Jupyter"],
-    repo: "https://github.com/ARYA3HATT/voice-recognition",
-    color: "#00cc66",
+    id: "adaptive-diagnostic",
+    name: "Adaptive Diagnostic Engine",
+    tagline: "GRE-style adaptive testing powered by Item Response Theory",
+    tier: "flagship",
+    category: "ml",
+    status: ["Personal Project"],
+    overview: "A Computerized Adaptive Testing (CAT) system that estimates a student's GRE proficiency in real time — using 3PL Item Response Theory, the same psychometric framework ETS uses for the actual GRE. Questions are selected dynamically by Maximum Fisher Information, ability is re-estimated after each answer, and an LLM layer generates personalized study plans.",
+    stack: ["Python", "FastAPI", "MongoDB", "NumPy", "Grok (xAI)"],
+    coreIdea: "Real-time ability estimation via 3PL IRT with Newton-Raphson MLE — after every response, the model re-solves the student's latent ability and selects the single most informative next question (Maximum Fisher Information), converging on a precise proficiency estimate in far fewer questions than a fixed exam.",
+    visualType: "decision-tree",
+    repo: "https://github.com/ARYA3HATT/adaptive-diagnostic-engine"
   },
   {
-    id: "crypto-visualizer", num: "06", cat: "cyber",
-    name: "Cryptography Key Visualizer",
-    tagline: "Cybersecurity · Cryptography",
-    desc: "Generates and visualizes symmetric (AES) and asymmetric (RSA) cryptographic keys interactively. Makes abstract encryption mechanics tangible.",
-    stack: ["Python","RSA","AES","Cryptography"],
-    repo: "https://github.com/ARYA3HATT/mwns-proj",
-    color: "#9933ff",
+    id: "voice-recognition",
+    name: "Voice Recognition Classifier",
+    tagline: "Acoustic classification cross-validated to 98% accuracy",
+    tier: "grid",
+    category: "ml",
+    status: ["ML"],
+    overview: "Binary voice classifier using acoustic feature extraction (MFCCs) via Librosa, cross-validated to 98% accuracy (0.97 F1).",
+    stack: ["Python", "Librosa", "scikit-learn"],
+    results: [
+      { value: "98%", label: "Accuracy" },
+      { value: "0.97", label: "F1" }
+    ],
+    visualType: "generic",
+    repo: "https://github.com/ARYA3HATT/voice-recognition"
   },
   {
-    id: "network-scanner", num: "07", cat: "cyber",
+    id: "api-rate-limiter",
+    name: "API Rate Limit Visualizer",
+    tagline: "Full-stack load tester and live rate-limit visualizer",
+    tier: "grid",
+    category: "fs",
+    status: ["Full-Stack"],
+    overview: "A full-stack API load tester and real-time rate-limit visualizer that fires concurrent request spikes at target endpoints and visualizes Token Bucket, Leaky Bucket, and Fixed Window throttling live — with load generation decoupled from metrics streaming.",
+    stack: ["FastAPI", "React", "Vite", "Docker", "async"],
+    coreIdea: "Decoupled load generation from metrics streaming so concurrent request spikes never bottleneck the diagnostic dashboard.",
+    visualType: "generic",
+    repo: "https://github.com/ARYA3HATT/api-rate-limit-visualizer"
+  },
+  {
+    id: "hybrid-crypto",
+    name: "Hybrid Cryptography Secure-Channel",
+    tagline: "AES + RSA + digital signatures with tamper detection",
+    tier: "grid",
+    category: "cyber",
+    status: ["Academic Project"],
+    overview: "A hybrid-cryptography secure-messaging simulator combining AES-256-GCM encryption, RSA-2048 key exchange, and SHA-256 digital signatures, with a built-in tamper injector that demonstrates GCM detecting mid-transit bit-flips.",
+    stack: ["Python", "PyCryptodome", "Tkinter"],
+    coreIdea: "A full hybrid-crypto pipeline enforcing confidentiality, integrity, and non-repudiation, with a tamper simulator that proves GCM authentication catches manipulation.",
+    visualType: "generic",
+    repo: "https://github.com/ARYA3HATT/mwns-proj"
+  },
+  {
+    id: "network-scanner",
     name: "Python Network Scanner",
-    tagline: "Cybersecurity · Networking",
-    desc: "Lightweight Python tool for rapid network and port scanning. Enumerates open ports and active hosts — foundational utility for security auditing.",
-    stack: ["Python","TCP/IP","Port Scanning","Nmap"],
-    repo: "https://github.com/ARYA3HATT/python_network_scanner",
-    color: "#00ff88",
-  },
-  {
-    id: "trip-it", num: "08", cat: "fs",
-    name: "Trip-It",
-    tagline: "Full-Stack · Travel",
-    desc: "Smart trip itinerary planner. Plan, organize, and manage travel schedules with an intuitive interface built for travelers who want clarity on the go.",
-    stack: ["Web","Itinerary","Planning"],
-    repo: "https://github.com/ARYA3HATT/trip-it",
-    color: "#4499ff",
-  },
+    tagline: "A lightweight network and port scanner",
+    tier: "grid",
+    category: "cyber",
+    status: ["Learning Project"],
+    overview: "A lightweight network and port scanner built to learn socket programming.",
+    stack: ["Python", "sockets"],
+    coreIdea: "A from-scratch port scanner built to understand socket programming fundamentals.",
+    visualType: "generic",
+    repo: "https://github.com/ARYA3HATT/python_network_scanner"
+  }
 ];
 
 export const marqueeItems = [

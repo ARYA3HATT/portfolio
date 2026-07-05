@@ -195,7 +195,7 @@ export interface Project {
   tagline: string;                          // One-line hook shown under name
   tier: "flagship" | "grid";                 // Flagship = full-row; grid = compact card
   category: "genai" | "ml" | "data" | "cyber" | "fs"; // Target disciplines (genai is new)
-  status: string;                           // Pill indicator text
+  status: string[];                         // Pill indicator text(s)
   overview: string;                         // 2-3 sentence paragraph review
   stack: string[];                          // Array of technologies
   results?: { value: string; label: string }[]; // Array of metric pairings (RESULTS mode)

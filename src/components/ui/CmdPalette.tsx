@@ -11,7 +11,7 @@ export default function CmdPalette({ open, onClose }: { open: boolean; onClose: 
     {ic:"Skills",  lb:"Skills",      ht:"Section", fn:()=>goto("skills")},
     {ic:"Work",    lb:"Projects",    ht:"Section", fn:()=>goto("projects")},
     {ic:"Contact", lb:"Contact",     ht:"Section", fn:()=>goto("contact")},
-    ...projects.map(p=>({ic:p.num, lb:p.name, ht:"Project", fn:()=>pop(p.repo)})),
+    ...projects.map(p=>({ic:"↗", lb:p.name, ht:"Project", fn:()=>pop(p.repo)})),
     {ic:"Email",   lb:"Send Email",  ht:"Contact", fn:()=>{window.location.href=`mailto:${meta.email}`;onClose();}},
     {ic:"LinkedIn",lb:"LinkedIn",    ht:"Social",  fn:()=>pop(meta.linkedin)},
     {ic:"GitHub",  lb:"GitHub",      ht:"Social",  fn:()=>pop(meta.github)},
