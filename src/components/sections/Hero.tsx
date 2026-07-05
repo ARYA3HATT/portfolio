@@ -33,7 +33,7 @@ export default function Hero() {
 
         <div className="hero-badge hero-el-2">
           <span className="pulse-dot" />
-          Open to AI &amp; ML Roles &amp; Internships
+          Open to AI/ML &amp; Data Science roles · internships
         </div>
 
         <h1 className="hero-name hero-el-3" style={{marginBottom:20}}>
@@ -46,13 +46,13 @@ export default function Hero() {
         </div>
 
         <p className="hero-el-5" style={{maxWidth:460,margin:"0 auto 40px",color:"var(--muted)",fontSize:14,lineHeight:1.9}}>
-          Final year CSE student (Cybersecurity &amp; Digital Forensics) at DIT Dehradun — with a deep self-driven passion for AI and Machine Learning.
+          I build LLM &amp; RAG systems, applied-ML models, and agentic AI pipelines — as an AI/ML Engineer and Data Scientist. First-author on an IEEE paper (under review) on on-device RAG, with production-minded ML work spanning anomaly detection, trading signals, and multi-agent systems.
         </p>
 
         <div className="hero-el-6" style={{display:"flex",gap:12,justifyContent:"center",flexWrap:"wrap"}}>
           <a href="#projects" className="btn-primary">View Projects ↓</a>
           <a href="#contact"  className="btn-secondary">Get in Touch</a>
-          <a href="#" className="btn-accent" onClick={e=>{e.preventDefault();alert("Resume coming soon!");}}>↡ Resume</a>
+          <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="btn-accent">↡ Resume</a>
         </div>
       </div>
 

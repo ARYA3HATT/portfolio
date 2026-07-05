@@ -2,12 +2,20 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Priyanshu Bajpai — AI & ML Engineer",
-  description: "Final year CSE student specializing in Cybersecurity & Digital Forensics at DIT Dehradun. Deep passion for AI & ML. Open to internships and full-time roles.",
-  keywords: ["AI","ML","Machine Learning","Data Science","Cybersecurity","Python","Portfolio"],
+  title: "Priyanshu Bajpai — AI/ML Engineer & Data Scientist",
+  description: "Priyanshu Bajpai — AI/ML Engineer and Data Scientist building LLM & RAG systems, applied machine learning, and agentic AI. IEEE paper under review. Open to roles and internships.",
+  keywords: ["AI","ML","Machine Learning","Data Science","LLM","RAG","Agentic AI","Python","Portfolio"],
   authors: [{ name:"Priyanshu Bajpai" }],
-  openGraph: { title:"Priyanshu Bajpai — AI & ML Engineer", description:"Final year CSE at DIT Dehradun. AI/ML enthusiast open to roles and internships.", type:"website" },
-  twitter: { card:"summary_large_image", title:"Priyanshu Bajpai — AI & ML Engineer" },
+  openGraph: { 
+    title: "Priyanshu Bajpai — AI/ML Engineer & Data Scientist", 
+    description: "Priyanshu Bajpai — AI/ML Engineer and Data Scientist building LLM & RAG systems, applied machine learning, and agentic AI. IEEE paper under review. Open to roles and internships.", 
+    type: "website" 
+  },
+  twitter: { 
+    card: "summary_large_image", 
+    title: "Priyanshu Bajpai — AI/ML Engineer & Data Scientist",
+    description: "Priyanshu Bajpai — AI/ML Engineer and Data Scientist building LLM & RAG systems, applied machine learning, and agentic AI. IEEE paper under review. Open to roles and internships."
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

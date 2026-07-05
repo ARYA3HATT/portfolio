@@ -7,7 +7,7 @@ import type { Variants } from "framer-motion";
 const fi: Variants = { hidden:{opacity:0,y:40}, show:{opacity:1,y:0,transition:{duration:.9,ease:[.16,1,.3,1]}} };
 
 export default function Skills() {
-  const [active, setActive] = useState("ml");
+  const [active, setActive] = useState("genai");
   const tab = skills.find(s=>s.id===active)??skills[0];
 
   return (

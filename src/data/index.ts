@@ -1,29 +1,22 @@
 export const meta = {
   name: "Priyanshu Bajpai",
-  title: "AI & ML Engineer",
+  title: "AI/ML Engineer & Data Scientist",
   description:
-    "Final year CSE student specializing in Cybersecurity & Digital Forensics at DIT Dehradun. Deep passion for AI & ML. Open to internships and full-time roles.",
+    "Priyanshu Bajpai — AI/ML Engineer and Data Scientist building LLM & RAG systems, applied machine learning, and agentic AI. IEEE paper under review. Open to roles and internships.",
   email: "priyanshubajpai101@gmail.com",
   github: "https://github.com/ARYA3HATT",
   linkedin: "https://www.linkedin.com/in/priyanshu-bajpai",
-  roles: ["AI / ML Engineer.", "Data Scientist.", "Cybersecurity Enthusiast.", "Problem Solver."],
+  roles: ["AI/ML Engineer.", "Data Scientist.", "LLM & RAG Systems.", "Agentic AI Builder."],
 };
 
 export const about = {
   bio: [
-    "I'm a final year student at Dehradun Institute of Technology, pursuing B.Tech CSE with specialization in Cybersecurity & Digital Forensics — with a deep self-driven passion for Artificial Intelligence and Machine Learning.",
-    "My work spans ensemble models detecting industrial anomalies, AI-driven adaptive testing systems, full-stack LLM-powered platforms, network security tooling, and real-time API infrastructure.",
-    "Actively seeking internship and full-time opportunities in AI/ML — ready to contribute from day one.",
-  ],
-  cards: [
-    { label: "Status",         value: "Open to Opportunities" },
-    { label: "University",     value: "DIT Dehradun" },
-    { label: "Specialization", value: "Cybersecurity & Digital Forensics" },
-    { label: "Deep Interest",  value: "AI / ML & Data Science" },
-    { label: "Location",       value: "India" },
+    "I'm an AI/ML Engineer and Data Scientist. I build LLM and RAG systems, applied-ML models, and agentic AI pipelines — and I care most about work that actually ships and holds up under real constraints, not demos.",
+    "My projects span an air-gapped, on-device RAG system for vulnerability assessment (the subject of an IEEE paper currently under review), fault-tolerant multi-agent orchestration, imbalanced-data anomaly detection, and market-sentiment modeling. Security is a domain I've applied ML to — not my identity.",
+    "Sometimes you have to run before you can walk. I move fast, learn in motion, and optimize relentlessly. I'm looking for AI/ML and Data Science roles where I can contribute from day one."
   ],
   approach: "Build first, optimise relentlessly — ship things that actually work in the real world",
-  learning: ["Transformers", "Reinforcement Learning", "MLOps", "LLM Fine-tuning"],
+  learning: ["Agentic AI", "LLM Systems", "Workflow Automation", "Applied ML"],
 };
 
 export const openTo = [
@@ -47,25 +40,35 @@ export const openTo = [
 export type SkillTab = { id: string; label: string; desc: string; chips: string[] };
 export const skills: SkillTab[] = [
   {
-    id: "ml", label: "AI & ML", desc: "Predictive models, LLM pipelines, adaptive testing, intelligent applications.",
-    chips: ["scikit-learn","XGBoost","LightGBM","LangChain","ChromaDB","RAG","Pandas","NumPy","Ensemble Methods","Feature Engineering","Ollama","IRT / CAT","MongoDB"],
+    id: "genai",
+    label: "Generative AI",
+    desc: "LLM & RAG systems, agents, and semantic retrieval.",
+    chips: ["LLMs","RAG","LangChain","LangGraph","Hugging Face","Sentence-Transformers","ChromaDB","Vector DBs","Embeddings","Prompt Engineering","Quantization","Ollama"]
   },
   {
-    id: "cyber", label: "Cybersecurity", desc: "Network recon, vulnerability analysis, cryptography, and penetration testing.",
-    chips: ["Network Scanning","Port Analysis","Cryptography","Nmap","Penetration Testing","Asymmetric Keys","Symmetric Keys","Vulnerability Assessment"],
+    id: "ml",
+    label: "Machine Learning",
+    desc: "Classical ML, modeling, and rigorous evaluation.",
+    chips: ["Python","PyTorch","scikit-learn","XGBoost","LightGBM","pandas","NumPy","Feature Engineering","Anomaly Detection","K-Means","Time-Series CV","Model Evaluation","IRT / CAT"]
   },
   {
-    id: "web", label: "Web & Backend", desc: "Real-time WebSocket APIs to production React dashboards.",
-    chips: ["FastAPI","React","Celery","Redis","PostgreSQL","WebSockets","Docker","REST APIs"],
+    id: "ml-eng",
+    label: "ML Engineering",
+    desc: "Shipping ML systems into production.",
+    chips: ["FastAPI","Docker","Celery","Redis","REST APIs","Git","CI/CD","Linux","async"]
   },
   {
-    id: "data", label: "Data & Analysis", desc: "EDA, statistical testing, and visualizations that surface real insights.",
-    chips: ["EDA","Statistical Testing","Matplotlib","Seaborn","SciPy","Plotly","Jupyter","Time Series"],
+    id: "data",
+    label: "Data & Infrastructure",
+    desc: "Data stores, analysis, and pipelines.",
+    chips: ["SQL","PostgreSQL","MongoDB","Matplotlib","SciPy","Jupyter","Statistical Testing","EDA"]
   },
   {
-    id: "infra", label: "Languages & Infra", desc: "Core languages and cloud-ready tooling to ship end to end.",
-    chips: ["Python","JavaScript","TypeScript","SQL","Bash","Docker Compose","Git","Vercel","Railway"],
-  },
+    id: "cyber",
+    label: "Cybersecurity",
+    desc: "Applied security — a domain I've brought ML to.",
+    chips: ["Vulnerability Assessment","Cryptography","Network Scanning","Nmap","OWASP"]
+  }
 ];
 
 export interface Project {
@@ -218,8 +221,5 @@ export const projects: Project[] = [
 ];
 
 export const marqueeItems = [
-  "Python","scikit-learn","XGBoost","LangChain","FastAPI","React","Docker",
-  "PostgreSQL","ChromaDB","RAG","LightGBM","Pandas","NumPy","WebSockets",
-  "Nmap","Cryptography","Redis","Celery","Feature Engineering","Jupyter",
-  "IRT / CAT","MongoDB","xAI / Grok","TypeScript","Next.js",
+  "Currently Exploring", "Agentic AI", "LLM Systems", "Workflow Automation", "Applied ML", "RAG", "Local LLMs"
 ];
