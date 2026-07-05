@@ -5,7 +5,7 @@ This document serves as the authoritative, precise design specification for the 
 ---
 
 ## 1. Principles
-* **Single Accent Color**: The portfolio uses one accent color (`--accent` / `#4466ff` in dark theme). All brand logos, highlights, and visual shapes must conform strictly to this accent or default system colors. Never use brand-colored vendor logos.
+* **Single Accent Color**: The portfolio uses one accent color (`--accent` / `#4466ff` in dark theme). All brand logos, highlights, and visual shapes must conform strictly to this accent or default system colors. The project visual system (§7.B) is palette-locked to this accent and its white-mix/text tonal range only, maintaining complete color consistency. Never use brand-colored vendor logos.
 * **Quiet Over Loud**: When choosing between multiple design routes, always implement the cleaner, quieter, and more restrained visual layout.
 * **Story-Driven Hierarchy**: Prefer visual elements that emphasize the candidate's engineering capabilities and technical results over purely decorative assets.
 * **Unified Glass Surfaces**: Every component section, row, and grid element must inherit the same frosted glass design language detailed in §6.
@@ -111,7 +111,7 @@ Authoritative recipe for the lit frosted glass panel ([proto.css](src/app/proto/
 * **Dimensions**: Centered max-width `1120px`, minimum height `460px`, internal padding `48px`, row gap spacing `120px`.
 * **Alternation**: Row 1 = Left Card. Row 2 = Right Card. Row 3 = Left Card. Surfaces and masks mirror layout. Text blocks in the right column stay left-aligned (no mirrored text).
 * **Left Identity Panel (40% width)**:
-  * Upper half left blank to isolate the radial glow pool.
+  * Upper half contains the Project Visual constellation system (§7.B) layered inside the glass surface.
   * bottom-anchored content group: Project Name ➔ Tagline ➔ Pulsing Status Pill ➔ Actions.
 * **Right Story Panel (60% width)**:
   * *Overview Block*: Leads the column without label header. Font size `15px`, line-height `1.95`.
@@ -120,7 +120,50 @@ Authoritative recipe for the lit frosted glass panel ([proto.css](src/app/proto/
     * **Results Mode**: Title `RESULTS`, metric values `42px` in `Syne` with labels `10px` in `DM Mono` below.
     * **Core Idea Mode**: Title `CORE IDEA`, single sentence `17px` in `DM Mono` with a `2px` left border in `--accent` at `30%` opacity.
 
-### B. Monochrome Icon Chip
+### B. Project Visual (Constellation)
+* **Technique**: Crisp vector SVG node-networks rendered in a single reusable `ProjectConstellation` component.
+* **Deterministic Seeding**: Hashes the project `id` and `visualType` using a custom folding hash algorithm:
+  ```typescript
+  const getHash = (str: string) => {
+    let hash = 0;
+    for (let i = 0; i < str.length; i++) {
+      hash = str.charCodeAt(i) + ((hash << 5) - hash);
+    }
+    return Math.abs(hash);
+  };
+  ```
+  This hash feeds a deterministic PRNG:
+  ```typescript
+  const createPrng = (seed: number) => {
+    let state = seed;
+    return () => {
+      state = (state * 1664525 + 1013904223) % 4294967296;
+      return state / 4294967296;
+    };
+  };
+  ```
+* **Palette**: Locked strictly to `--accent` primary blue (`#4466ff` in dark theme) and brighter blue/white-blue tones for hub/emphasis nodes using CSS color-mix: `color-mix(in srgb, var(--accent) 70%, var(--text))`. No other hues.
+* **Visibility & Opacity Rules**:
+  * Connections: Line stroke width `1.2px` and line stroke opacity `0.25 to 0.40`.
+  * Standard nodes: Radius `1.5px to 2.5px`, node opacity `0.5 to 0.8`.
+  * Hub/emphasis nodes: Radius `3.0px to 4.5px`, opacity `0.9`, filled with the white-blue color-mix tone. Includes a pulsing outer ring with animate attributes `r` cycles (`node.r + 2` to `node.r + 8`) and `opacity` cycles (`0.35` to `0.1` to `0.35`) over `3s` infinite linear timing.
+  * Backdrop Glow: Soft ambient radial glow behind the cluster using an SVG `<radialGradient>` centered at `50% 50%` with stop points `stopColor="var(--accent)"` transitioning from `0.35` opacity to `0` opacity at `100%` radius, rendered as a background `<circle cx="200" cy="92" r="140" />`.
+* **Placement**: Occupies the upper ~50% of the left identity panel (height `250px`, absolute positioned `top: -48px`, `left: -48px`, `right: -48px`), sitting inside the glass surface. The edges are feathered using an elliptical mask:
+  ```css
+  mask-image: radial-gradient(ellipse at 50% 30%, black 45%, transparent 95%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 45%, transparent 95%);
+  ```
+  It has a parent container opacity of `0.95` (Version 2) to render crisp visual assets, and mirrors layout on alternating (right-aligned) rows.
+* **Arrangement Types**:
+  * `retrieval-graph` (RAG-VAPT Agent): Consists of a main output node on the far right `(330, 92)` (emphasis) fed by 3 parent hubs on the middle-left `(130, 48)`, `(130, 92)`, `(130, 136)`. Each parent hub has a child cluster of 4 small nodes branching off to the left (angle spread `Math.PI - 0.7` to `Math.PI + 0.7` at radius `32` to `44`), with lines converging back to the hubs, which then converge to the output node.
+  * `pipeline-flow` (Multi-Agent Pipeline): Chain of 7 hub nodes tracing sequential stages from left to right: `(50, 92)`, `(105, 92)`, a parallel split at `(160, 52)` and `(160, 132)`, rejoining at `(215, 92)`, `(270, 92)`, and `(335, 92)`. Includes sub-nodes branching off the split hubs and micro feedback loops connecting nodes to evoke structured orchestration.
+  * `scatter-outliers` (Anomaly Detection): Dense cluster of 20 small nodes in the center `(180, 92)` with connection lines between close points (`dist < 42`), alongside 4 larger outlier nodes scattered far away at the corners `(60, 40)`, `(340, 50)`, `(75, 145)`, `(325, 140)` surrounded by a dotted highlight ring (`strokeDasharray="3,3"`).
+  * `series-line` (Trader Sentiment): Ascending price/sentiment trace path of 12 sequential nodes: coordinates `(40, 140)`, `(68, 125)`, `(96, 135)`, `(124, 100)`, `(152, 115)`, `(180, 80)`, `(208, 95)`, `(236, 60)`, `(264, 75)`, `(292, 45)`, `(320, 55)`, `(348, 30)`. Traced sequentially with connection lines and backed by 3 vertical dashed grid-telemetry guide lines at `x = 124`, `208`, `292`.
+  * `decision-tree` (Adaptive Diagnostic): Root node at `(50, 92)` branching into 2 level-2 hubs at `(120, 55)` and `(120, 129)`, further split-nesting into 4 level-3 nodes at `(190, 35)`, `(190, 75)`, `(190, 109)`, `(190, 149)`, branching to 8 leaf nodes on the right, which then converge to a final ability estimate node at `(340, 92)`.
+  * `generic` (Fallback/Grid Cards): Standard seeded cluster of 22 nodes (close points linked if `dist < 85`) with no specific metaphor. Used by all grid cards.
+* **Rejected Alternative Note**: During prototyping, an alternative colored approach using custom vector SVGs (original `ProjectVis` style) was evaluated and REJECTED in favor of the single-accent, environment-locked constellation system. This guarantees visual consistency and theme compliance.
+
+### C. Monochrome Icon Chip
 * **Dimensions**: Padding `6px 14px`, border-radius `14px`, border `1px solid var(--border)`.
 * **Icon Spec**: Height/width `14px` monochrome path rendered in `var(--muted)` positioned left of name with `8px` gap.
 * **Name Spec**: font size `11px`, family `DM Mono`, color `var(--text2)`.
@@ -128,11 +171,16 @@ Authoritative recipe for the lit frosted glass panel ([proto.css](src/app/proto/
 * **Generic Fallback**: Unrecognized terms map to a solid geometric diamond path (`M12 3L3 12l9 9 9-9z`).
 * **Non-Directional Connectors**: Thin lines (`height: 1px`, `width: 16px`, color `--accent` at `0.25` opacity) between chips. Connectors check layout boundaries dynamically using `ResizeObserver` top offsets; if a chip wraps, the connector before it is hidden (`visibility: "hidden"`) to prevent dangling lines.
 
-### C. Grid Card
+### D. Grid Card
 * **Dimensions**: Border-radius `20px`, padding `32px`, minimum height `200px`, 2-up grid column strip.
 * **Surface Layout**: Shares the identical glass fill, rim, grain, and blur rules.
 * **Content**: Minimal data nodes (Project Name ➔ One-line description ➔ Tech stack tags ➔ Code button (button styling pending restyle — see Button Component stub in §10)). No block labels, metrics, or core ideas. Equal heights.
-* **Visual Zone Stub**: A placeholder area in the top zone of cards for vector layouts matching the portfolio theme (TBD).
+* **Visual Zone**: Grid cards render the `generic` visualType constellation in their top zone using `ProjectConstellation` to maintain visual coherence.
+  * *Dimensions & Scaling*: The visual zone has a height of `120px`, position `absolute`, stretching `top: 0`, `left: 0`, `right: 0` with overflow `hidden` and an opacity of `0.3`.
+  * *Masking*: Feathered at the bottom using a linear mask:
+    `mask-image: linear-gradient(to bottom, black 20%, transparent 100%)`
+    `-webkit-mask-image: linear-gradient(to bottom, #000 20%, transparent 100%)`
+    Card content is layered above it via `z-index: 5`.
 
 ---
 
@@ -154,6 +202,7 @@ export interface Project {
   coreIdea?: string;                        // Single summary sentence (CORE IDEA mode)
   repo: string;                             // Primary source repository URL
   paper?: string;                           // Optional secondary paper link
+  visualType: "retrieval-graph" | "pipeline-flow" | "scatter-outliers" | "series-line" | "decision-tree" | "generic"; // Visual representation type
 }
 ```
 
