@@ -15,7 +15,7 @@ This document serves as the authoritative, precise design specification for the 
 
 ## 2. Do-Not-Touch / Preserve-Exactly (Hard Rules)
 * **Typography Families**:
-  * **Display Fonts**: `'Syne', sans-serif` (Google Fonts, preloaded in root layout). Standard weights: `700` and `800`.
+  * **Display Fonts**: `'Syne', sans-serif` (Google Fonts, preloaded in root layout). Standard weights: `400`, `600`, `700`, `800`.
   * **Body & System Fonts**: `'DM Mono', 'Courier New', monospace`. Standard weights: `300`, `400`, `500`.
 * **Motion Easing Curve**: All transitions and layout translations must use the custom easing cubic-bezier:
   ```css
@@ -23,15 +23,15 @@ This document serves as the authoritative, precise design specification for the 
   ```
 * **Background Architecture**:
   * Root rendering uses the `<Background />` component.
-  * Combines three rotating atmospheric backdrop orbs (`.orb-1`, `.orb-2`, `.orb-3`) and a HTML5 Canvas connection net ([ParticleBackground.tsx](file:///Users/priyanshu/Downloads/portfolio/src/components/ui/ParticleBackground.tsx)).
-* **Custom Cursor**: Managed by [Cursor.tsx](file:///Users/priyanshu/Downloads/portfolio/src/components/ui/Cursor.tsx). Implements a dot (`#cur-dot`) and smooth following ring (`#cur-ring`) using frame-relative tracking with a smoothing lag coefficient of `0.12`, expanding dynamically over interactive targets (`a`, `button`, `.hover-big`).
+  * Combines three rotating atmospheric backdrop orbs (`.orb-1`, `.orb-2`, `.orb-3`) and a HTML5 Canvas connection net ([ParticleBackground.tsx](src/components/ui/ParticleBackground.tsx)).
+* **Custom Cursor**: Managed by [Cursor.tsx](src/components/ui/Cursor.tsx). Implements a dot (`#cur-dot`) and smooth following ring (`#cur-ring`) using frame-relative tracking with a smoothing lag coefficient of `0.12`, expanding dynamically over interactive targets (`a`, `button`, `.hover-big`).
 * **Visual Restrictions**: Do not change durations of animations, add custom shadows, or place hard borders/outlines on glass cards.
 
 ---
 
 ## 3. Design Tokens
 
-The following custom variables are defined in [globals.css](file:///Users/priyanshu/Downloads/portfolio/src/app/globals.css) under root `:root` (dark theme default) and `[data-theme="light"]` overrides:
+The following custom variables are defined in [globals.css](src/app/globals.css) under root `:root` (dark theme default) and `[data-theme="light"]` overrides:
 
 | CSS Variable Name | Dark Theme Value | Light Theme Value | Intended Design Usage |
 | :--- | :--- | :--- | :--- |
@@ -85,7 +85,7 @@ The following custom variables are defined in [globals.css](file:///Users/priyan
 ---
 
 ## 6. The Glass Surface Recipe
-Authoritative recipe for the lit frosted glass panel ([proto.css](file:///Users/priyanshu/Downloads/portfolio/src/app/proto/proto.css)):
+Authoritative recipe for the lit frosted glass panel ([proto.css](src/app/proto/proto.css)):
 
 1. **Backdrop Filter**: `blur(12px)` (includes `-webkit-backdrop-filter` fallback prefix).
 2. **Surface Fill Gradient**: Continuous horizontal gradient (most opaque on the card side, fading to reading/content side):
@@ -131,7 +131,7 @@ Authoritative recipe for the lit frosted glass panel ([proto.css](file:///Users/
 ### C. Grid Card
 * **Dimensions**: Border-radius `20px`, padding `32px`, minimum height `200px`, 2-up grid column strip.
 * **Surface Layout**: Shares the identical glass fill, rim, grain, and blur rules.
-* **Content**: Minimal data nodes (Project Name ➔ One-line description ➔ Tech stack tags ➔ Code button). No block labels, metrics, or core ideas. Equal heights.
+* **Content**: Minimal data nodes (Project Name ➔ One-line description ➔ Tech stack tags ➔ Code button (button styling pending restyle — see Button Component stub in §10)). No block labels, metrics, or core ideas. Equal heights.
 * **Visual Zone Stub**: A placeholder area in the top zone of cards for vector layouts matching the portfolio theme (TBD).
 
 ---
@@ -150,7 +150,7 @@ export interface Project {
   status: string;                           // Pill indicator text
   overview: string;                         // 2-3 sentence paragraph review
   stack: string[];                          // Array of technologies
-  results?: { val: string; label: string }[]; // Array of metric pairings (RESULTS mode)
+  results?: { value: string; label: string }[]; // Array of metric pairings (RESULTS mode)
   coreIdea?: string;                        // Single summary sentence (CORE IDEA mode)
   repo: string;                             // Primary source repository URL
   paper?: string;                           // Optional secondary paper link
@@ -164,7 +164,7 @@ export interface Project {
 ## 9. How To Add / Modify a Project
 To configure or introduce a project:
 1. **Commit Current State**: Run `git add -A && git commit -m "checkpoint before project modification"` to ensure rollback safety.
-2. **Modify Dataset**: Open the project data file ([index.ts](file:///Users/priyanshu/Downloads/portfolio/src/data/index.ts)).
+2. **Modify Dataset**: Open the project data file ([index.ts](src/data/index.ts)).
 3. **Append/Update Object**: Add or update an object matching the schema in §8.
 4. **Order Priorities**: Place stronger projects higher up in the array (array order dictates rendering sequence).
 5. **Assign Tier**: Set `tier` to `"flagship"` for row view, or `"grid"` for card list grids.
@@ -185,8 +185,9 @@ To configure or introduce a project:
   * **Known Constraints**: Displays a single descriptive biography paragraph. The old tabular cards structure is completely retired.
 * **Skills**:
   * **Visual Layout Spec**: *STATUS: not yet built*. To be specified in `DESIGN.md` when implemented, inheriting the glass surface (§6), tokens (§3), typography (§4), and motion (§5).
-  * **Known Constraints**: 5 interactive tabs default-selecting the first option: `GenAI` ➔ `ML` ➔ `ML Engineering` ➔ `Data & Infra` ➔ `Cybersecurity`. Chips follow the monochrome icon chip specification (§7B).
+  * **Known Constraints**: 5 interactive tabs default-selecting the first option: `GenAI` ➔ `ML` ➔ `ML Engineering` ➔ `Data & Infra` ➔ `Cybersecurity`. Chips follow the monochrome icon chip specification (§7B). NOTE: The third tab is intentionally named 'ML Engineering' (framing these skills as shipping ML systems into production, which completes the 'AI/ML Engineer' identity). Do NOT rename it to 'Backend', 'Backend & Engineering', or similar — this framing is a deliberate positioning decision.
 * **Contact**:
   * **Visual Layout Spec**: *STATUS: not yet built*. To be specified in `DESIGN.md` when implemented, inheriting the glass surface (§6), tokens (§3), typography (§4), and motion (§5).
   * **Known Constraints**: Flat glass contact link-cards. The email contact form is completely retired.
 * **Footer**: Renders name and minimal build copyright notes in a single line.
+* **Button Component**: STATUS: pending restyle. The current `.btn-primary` styling is a placeholder inherited from the existing site and is scheduled to be redesigned. Do NOT treat current button styling as canonical. The restyled button spec will be added to this document (inheriting tokens §3, typography §4, motion §5) when it is implemented. Note: `.btn-primary` is a GLOBAL component used across multiple sections — any restyle affects the entire site.
