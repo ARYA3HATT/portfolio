@@ -1,0 +1,397 @@
+/* ── PROTO CSS ── */
+
+:root {
+  --proto-row-gap: 96px;
+  --proto-blur: 6px;
+  --proto-translate-x: 40px;
+  
+  /* Non-linear gradient configurations */
+  --proto-gradient-color: 255, 255, 255;
+  --proto-alpha-0: 0.05;
+  --proto-alpha-35: 0.04;
+  --proto-alpha-65: 0.02;
+  --proto-alpha-100: 0.006;
+}
+
+[data-theme="light"] {
+  --proto-gradient-color: 0, 0, 0;
+  --proto-alpha-0: 0.05;
+  --proto-alpha-35: 0.04;
+  --proto-alpha-65: 0.02;
+  --proto-alpha-100: 0.006;
+}
+
+/* Dev Controls Fixed Top Panel */
+.proto-controls {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 56px;
+  background: rgba(var(--proto-gradient-color), 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--text2);
+}
+
+.proto-controls-title {
+  font-weight: bold;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.proto-controls-btns {
+  display: flex;
+  gap: 12px;
+}
+
+.proto-ctrl-btn {
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--borderl);
+  background: transparent;
+  color: var(--muted);
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.proto-ctrl-btn:hover {
+  border-color: var(--text2);
+  color: var(--text);
+}
+
+.proto-ctrl-btn.active {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+
+/* Main Container Layout */
+.proto-wrapper {
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 120px 24px 96px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--proto-row-gap);
+  box-sizing: border-box;
+}
+
+/* Flagship Row */
+.proto-row {
+  display: grid;
+  grid-template-columns: 4fr 6fr;
+  align-items: start;
+  width: 100%;
+  position: relative;
+}
+
+/* Surface backgrounds */
+.proto-glass-surface {
+  position: absolute;
+  inset: -20px -28px;
+  backdrop-filter: blur(var(--proto-blur));
+  -webkit-backdrop-filter: blur(var(--proto-blur));
+  pointer-events: none;
+  z-index: 0;
+  
+  /* Edge feathering */
+  mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%),
+              linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%);
+  mask-composite: intersect;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%),
+                      linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%);
+  -webkit-mask-composite: source-in;
+}
+
+/* Gradient flows mapping layout side */
+.proto-gradient-left {
+  background: linear-gradient(
+    to right,
+    rgba(var(--proto-gradient-color), var(--proto-alpha-0)) 0%,
+    rgba(var(--proto-gradient-color), var(--proto-alpha-35)) 35%,
+    rgba(var(--proto-gradient-color), var(--proto-alpha-65)) 65%,
+    rgba(var(--proto-gradient-color), var(--proto-alpha-100)) 100%
+  );
+}
+
+.proto-gradient-right {
+  background: linear-gradient(
+    to left,
+    rgba(var(--proto-gradient-color), var(--proto-alpha-0)) 0%,
+    rgba(var(--proto-gradient-color), var(--proto-alpha-35)) 35%,
+    rgba(var(--proto-gradient-color), var(--proto-alpha-65)) 65%,
+    rgba(var(--proto-gradient-color), var(--proto-alpha-100)) 100%
+  );
+}
+
+/* Left Column - Anchor */
+.proto-anchor-col {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-right: 48px;
+}
+
+.proto-row-rev .proto-anchor-col {
+  padding-right: 0;
+  padding-left: 48px;
+}
+
+.proto-vis-container {
+  height: 185px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--bg2);
+}
+
+.proto-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.proto-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.proto-status-dot {
+  width: 5px;
+  height: 5px;
+  background-color: var(--accent);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.proto-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.proto-paper-link {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: all 0.2s;
+}
+
+.proto-paper-link:hover {
+  color: var(--text);
+  border-color: var(--text);
+}
+
+/* Right Column - Story blocks */
+.proto-story-col {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Blocks and Dividers */
+.proto-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.proto-block-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--dim);
+}
+
+/* Block Content Styles */
+.proto-block-overview {
+  font-family: 'DM Mono', monospace;
+  font-size: 14px;
+  color: var(--text2);
+  line-height: 1.8;
+}
+
+.proto-block-arch {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.proto-arch-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.proto-arch-arrow {
+  color: var(--dim);
+  padding-left: 12px;
+  font-size: 11px;
+}
+
+.proto-block-tech {
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Payoff Block Results Mode */
+.proto-results-container {
+  display: flex;
+  gap: 40px;
+  margin-top: 4px;
+}
+
+.proto-metric-unit {
+  display: flex;
+  flex-direction: column;
+}
+
+.proto-metric-val {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 1;
+  color: var(--text);
+}
+
+.proto-metric-lbl {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 4px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Payoff Block Core Idea Mode */
+.proto-core-idea {
+  font-family: 'DM Mono', monospace;
+  font-size: 15px;
+  color: var(--text2);
+  line-height: 1.7;
+}
+
+/* Spacing vs Hairline Divider Style Toggle Classes */
+.proto-divider-spacing .proto-block {
+  margin-bottom: 24px;
+}
+
+.proto-divider-spacing .proto-block:last-child {
+  margin-bottom: 0;
+}
+
+.proto-divider-hairline .proto-block:not(:last-child) {
+  border-bottom: 1px solid var(--borderl);
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+}
+
+@media (max-theme-light) {
+  .proto-divider-hairline .proto-block:not(:last-child) {
+    border-color: rgba(0, 0, 0, 0.06);
+  }
+}
+
+/* 2-Card Grid Strip */
+.proto-grid-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  width: 100%;
+  margin-top: 48px;
+}
+
+.proto-grid-card {
+  position: relative;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 180px;
+  box-sizing: border-box;
+}
+
+.proto-grid-card-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.proto-grid-card-desc {
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.6;
+  flex: 1;
+}
+
+.proto-grid-card-tech {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+  .proto-row {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  
+  .proto-anchor-col {
+    padding-right: 0;
+  }
+  
+  .proto-row-rev .proto-anchor-col {
+    padding-left: 0;
+  }
+  
+  .proto-row-rev {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .proto-grid-strip {
+    grid-template-columns: 1fr;
+  }
+  
+  .proto-glass-surface {
+    inset: -16px;
+  }
+}
