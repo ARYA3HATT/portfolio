@@ -742,8 +742,8 @@ body {
   grid-template-columns: 4fr 6fr;
   gap: 56px;
   align-items: stretch;
-  min-height: 460px;
-  padding: 48px;
+  min-height: 390px;
+  padding: 36px 48px;
   position: relative;
   border-radius: 20px;
   box-sizing: border-box;
@@ -859,7 +859,8 @@ body {
 .proto-identity-panel {
   display: flex;
   flex-direction: column;
-  justify-content: flex-end; /* Anchor at the bottom of the panel */
+  justify-content: flex-start;
+  padding-top: 100px; /* Aligns content closely below the constellation nodes */
   height: 100%;
   position: relative;
   z-index: 10;
@@ -958,11 +959,11 @@ body {
 
 /* Vertical gaps between sections of right column */
 .proto-story-gap-sm {
-  height: 40px;
+  height: 24px;
 }
 
 .proto-story-gap-lg {
-  height: 52px;
+  height: 32px;
 }
 
 .proto-story-label {
