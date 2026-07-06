@@ -1,15 +1,30 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 export default function ScrollUtils() {
-  const [prog, setProg] = useState(0);
+  const barRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const fn = () => {
-      setProg(Math.min(window.scrollY/(document.body.scrollHeight-window.innerHeight)*100,100));
+    let ticking = false;
+    const update = () => {
+      if (!barRef.current) {
+        ticking = false;
+        return;
+      }
+      const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollHeight > 0 ? Math.min(window.scrollY / scrollHeight, 1) : 0;
+      barRef.current.style.transform = `scaleX(${progress})`;
+      ticking = false;
     };
-    window.addEventListener("scroll",fn);
-    return ()=>window.removeEventListener("scroll",fn);
-  },[]);
+    const fn = () => {
+      if (!ticking) {
+        requestAnimationFrame(update);
+        ticking = true;
+      }
+    };
+    window.addEventListener("scroll", fn, { passive: true });
+    update();
+    return () => window.removeEventListener("scroll", fn);
+  }, []);
   return (
-    <div style={{position:"fixed",top:0,left:0,zIndex:500,height:2,width:`${prog}%`,background:"linear-gradient(90deg,#4466ff,#9933ff,#ff33aa)",boxShadow:"0 0 8px rgba(100,100,255,.6)",transition:"width .05s linear"}} />
+    <div ref={barRef} style={{position:"fixed",top:0,left:0,zIndex:500,height:2,width:"100%",transform:"scaleX(0)",transformOrigin:"left",background:"linear-gradient(90deg,#4466ff,#9933ff,#ff33aa)",boxShadow:"0 0 8px rgba(100,100,255,.6)"}} />
   );
 }
