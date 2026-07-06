@@ -1170,32 +1170,55 @@ main {
   height: 100%;
 }
 
-/* Responsive constraints */
+/* Skills tab grid layout */
+.skills-grid {
+  display: grid;
+  grid-template-columns: clamp(160px, 20%, 200px) 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
 @media (max-width: 768px) {
-  .proto-row {
-    grid-template-columns: 1fr;
-    gap: 40px;
-    padding: 36px 28px;
-    min-height: auto;
-  }
-  
+  .proto-row,
   .proto-row-rev {
-    display: flex;
-    flex-direction: column;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 32px !important;
+    padding: 32px 20px !important;
+    min-height: auto !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
   }
   
   .proto-identity-panel {
+    order: 1 !important;
+    width: 100% !important;
+    height: auto !important;
+    margin-bottom: 0 !important;
     justify-content: flex-start;
-    height: auto;
-    margin-bottom: 20px;
+  }
+
+  .proto-story-panel {
+    order: 2 !important;
+    width: 100% !important;
+    padding-top: 0 !important;
   }
   
+  .proto-identity-visual-zone {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 165px !important;
+    position: relative !important;
+  }
+
   .proto-crescendo-container {
-    gap: 32px;
+    gap: 24px;
+    justify-content: flex-start;
   }
   
   .proto-grid-strip {
     grid-template-columns: 1fr;
+    gap: 24px;
   }
   
   .proto-glass-pane-left,
@@ -1204,8 +1227,44 @@ main {
     -webkit-mask-image: none;
   }
 
-  .proto-identity-visual-zone {
-    height: 180px;
+  /* Skills Responsive Stacking */
+  .skills-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .skills-tab-list {
+    position: static !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    width: 100% !important;
+    gap: 6px !important;
+  }
+
+  .skills-tab-list button {
+    border-left: none !important;
+    justify-content: center !important;
+    text-align: center !important;
+    padding: 10px 12px !important;
+    flex: 1 1 110px !important;
+  }
+
+  /* Hero Mobile Title Scaling */
+  .hero-name {
+    font-size: clamp(36px, 10vw, 60px) !important;
+  }
+
+  /* Section Padding Constraints */
+  .section-inner {
+    padding: 0 16px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Keep Tech connectors from offsetting columns on mobile */
+  .proto-tech-container {
+    gap: 8px !important;
   }
 }
 

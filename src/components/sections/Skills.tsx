@@ -62,8 +62,9 @@ export default function Skills() {
           <h2 className="section-title">What I <em>Build With</em></h2>
         </motion.div>
 
-        <div style={{display:"grid",gridTemplateColumns:"clamp(160px,20%,200px) 1fr",gap:40,alignItems:"start"}}>
+        <div className="skills-grid">
           <motion.div initial="hidden" whileInView="show" viewport={{once:true,margin:"-40px"}} variants={fi}
+            className="skills-tab-list"
             style={{display:"flex",flexDirection:"column",gap:2,position:"sticky",top:120}}>
             {skills.map(s => (
               <button key={s.id} onClick={()=>setActive(s.id)}
