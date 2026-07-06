@@ -34,9 +34,11 @@ const createPrng = (seed: number) => {
 };
 
 export default function ProjectConstellation({ visualType, projectId }: ProjectConstellationProps) {
-  const [isMobile, setIsMobile] = React.useState(false);
+  const [renderAnimation, setRenderAnimation] = React.useState(false);
   React.useEffect(() => {
-    setIsMobile(window.matchMedia("(hover: none)").matches || window.innerWidth <= 768);
+    if (!window.matchMedia("(hover: none)").matches && window.innerWidth > 768) {
+      setRenderAnimation(true);
+    }
   }, []);
 
   const { nodes, connections } = React.useMemo(() => {
@@ -294,7 +296,7 @@ export default function ProjectConstellation({ visualType, projectId }: ProjectC
                   strokeWidth="1"
                   opacity={0.35}
                 >
-                  {!isMobile && (
+                  {renderAnimation && (
                     <>
                       <animate attributeName="r" values={`${node.r + 2};${node.r + 8};${node.r + 2}`} dur="3s" repeatCount="indefinite" />
                       <animate attributeName="opacity" values="0.35;0.1;0.35" dur="3s" repeatCount="indefinite" />

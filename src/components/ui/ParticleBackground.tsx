@@ -1,8 +1,16 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export default function ParticleBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [isAnimated, setIsAnimated] = useState(false);
+
+  useEffect(() => {
+    const mobile = window.matchMedia("(hover: none)").matches || window.innerWidth <= 768;
+    if (!mobile) {
+      setIsAnimated(true);
+    }
+  }, []);
 
   useEffect(() => {
     const cv = canvasRef.current; if (!cv) return;
@@ -16,9 +24,8 @@ export default function ParticleBackground() {
     };
     resize();
 
-    const isMobile = window.matchMedia("(hover: none)").matches || window.innerWidth <= 768;
-
-    if (isMobile) {
+    if (!isAnimated) {
+      // Draw static particles once
       const ptsCount = 18;
       const pts = Array.from({ length: ptsCount }, () => ({
         x: Math.random() * (W || 1200),
@@ -47,7 +54,7 @@ export default function ParticleBackground() {
           cx.stroke();
         }
       }
-      return;
+      return; // Return early. No resize listener, mousemove listener, or animation frames on mobile!
     }
 
     window.addEventListener("resize", resize);
@@ -82,7 +89,7 @@ export default function ParticleBackground() {
     };
     raf = requestAnimationFrame(draw);
     return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", resize); };
-  }, []);
+  }, [isAnimated]);
 
   return <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />;
 }

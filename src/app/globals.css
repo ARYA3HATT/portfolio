@@ -1309,9 +1309,19 @@ main {
 
   .orb-1, .orb-2, .orb-3 {
     animation: none !important;
+    opacity: 0.03 !important;
   }
   .grain-el {
-    opacity: 0.1 !important;
+    display: none !important;
+  }
+  #spotlight-el {
+    display: none !important;
+  }
+  .bg-orbs-container canvas {
+    display: none !important;
+  }
+  #cur-dot, #cur-ring {
+    display: none !important;
   }
 }
 
