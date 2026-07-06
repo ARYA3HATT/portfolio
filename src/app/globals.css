@@ -1180,6 +1180,11 @@ main {
 }
 
 @media (max-width: 768px) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
   .proto-row,
   .proto-row-rev {
     display: flex !important;

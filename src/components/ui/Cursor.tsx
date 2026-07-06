@@ -1,10 +1,15 @@
 "use client";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 export default function Cursor() {
+  const [isMobile, setIsMobile] = useState<boolean | null>(null);
+
   useEffect(() => {
-    // Only run on desktop (hover-capable devices)
-    if (window.matchMedia("(hover: none)").matches || window.innerWidth <= 768) return;
+    setIsMobile(window.matchMedia("(hover: none)").matches || window.innerWidth <= 768);
+  }, []);
+
+  useEffect(() => {
+    if (isMobile === null || isMobile) return;
 
     // Create cursor dot
     const dot = document.createElement("div");
@@ -96,7 +101,9 @@ export default function Cursor() {
       ring.remove();
       trails.forEach(t => t.remove());
     };
-  }, []);
+  }, [isMobile]);
 
-  return null; // purely imperative, no JSX needed
+  if (isMobile === null || isMobile) return null;
+
+  return null;
 }

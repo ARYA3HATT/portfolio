@@ -1,14 +1,17 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import ParticleBackground from "@/components/ui/ParticleBackground";
 
 export default function Background() {
   const slRef = useRef<HTMLDivElement>(null);
+  const [isMobile, setIsMobile] = useState<boolean | null>(null);
+
   useEffect(() => {
-    if (window.matchMedia("(hover: none)").matches || window.innerWidth <= 768) {
-      if (slRef.current) slRef.current.style.display = "none";
-      return;
-    }
+    setIsMobile(window.matchMedia("(hover: none)").matches || window.innerWidth <= 768);
+  }, []);
+
+  useEffect(() => {
+    if (isMobile === null || isMobile) return;
     const fn = (e: MouseEvent) => {
       if (slRef.current) {
         slRef.current.style.background = `radial-gradient(600px circle at ${e.clientX}px ${e.clientY}px, rgba(68,102,255,.06), transparent 70%)`;
@@ -16,12 +19,14 @@ export default function Background() {
     };
     document.addEventListener("mousemove", fn);
     return () => document.removeEventListener("mousemove", fn);
-  }, []);
+  }, [isMobile]);
 
   return (
     <>
-      {/* Spotlight */}
-      <div id="spotlight-el" ref={slRef} style={{ position:"fixed", inset:0, zIndex:1, pointerEvents:"none" }} />
+      {/* Spotlight - only mounted and rendered on desktop */}
+      {isMobile === false && (
+        <div id="spotlight-el" ref={slRef} style={{ position:"fixed", inset:0, zIndex:1, pointerEvents:"none" }} />
+      )}
 
       {/* Orbs + particles */}
       <div className="bg-orbs-container">
