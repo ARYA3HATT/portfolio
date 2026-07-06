@@ -2,8 +2,8 @@
 
 import React, { useEffect, useState, useRef } from "react";
 import { motion } from "framer-motion";
-import * as si from "simple-icons";
 import Background from "@/components/ui/Background";
+import { getIconPath } from "@/lib/techIcons";
 import "./proto.css";
 
 // Recreate Project types and interfaces locally to remain 100% self-contained
@@ -29,29 +29,6 @@ interface ProtoProject {
   coreIdea?: string;
   visualType: ConstellationType;
 }
-
-// Map tech names to simple-icons SVG path details
-const getIconPath = (tech: string): string => {
-  const normalized = tech.toLowerCase().replace(/[^a-z0-9]/g, "");
-  let mappedKey = "";
-  
-  if (normalized === "python") mappedKey = "siPython";
-  else if (normalized === "langchain") mappedKey = "siLangchain";
-  else if (normalized === "langgraph") mappedKey = "siLanggraph";
-  else if (normalized === "fastapi") mappedKey = "siFastapi";
-  else if (normalized === "celery") mappedKey = "siCelery";
-  else if (normalized === "redis") mappedKey = "siRedis";
-  else if (normalized === "scikitlearn") mappedKey = "siScikitlearn";
-  else if (normalized === "pandas") mappedKey = "siPandas";
-  else if (normalized === "docker") mappedKey = "siDocker";
-  else if (normalized === "pytorch") mappedKey = "siPytorch";
-
-  if (mappedKey && (si as any)[mappedKey]) {
-    return (si as any)[mappedKey].path;
-  }
-  
-  return "M12 3L3 12l9 9 9-9z";
-};
 
 // Custom TechStack component with ResizeObserver offset wrap check
 function TechStack({ stack }: { stack: string[] }) {

@@ -2,47 +2,11 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import * as si from "simple-icons";
 import { skills } from "@/data";
+import { getIconPath } from "@/lib/techIcons";
 
 import type { Variants } from "framer-motion";
 const fi: Variants = { hidden:{opacity:0,y:40}, show:{opacity:1,y:0,transition:{duration:.9,ease:[.16,1,.3,1]}} };
-
-// Helper to resolve simple-icons SVG path details
-const getIconPath = (tech: string): string => {
-  const normalized = tech.toLowerCase().replace(/[^a-z0-9]/g, "");
-  let mappedKey = "";
-  
-  if (normalized === "python") mappedKey = "siPython";
-  else if (normalized === "pytorch") mappedKey = "siPytorch";
-  else if (normalized === "scikitlearn") mappedKey = "siScikitlearn";
-  else if (normalized === "xgboost") mappedKey = "siXgboost";
-  else if (normalized === "lightgbm") mappedKey = "siLightgbm";
-  else if (normalized === "pandas") mappedKey = "siPandas";
-  else if (normalized === "numpy") mappedKey = "siNumpy";
-  else if (normalized === "langchain") mappedKey = "siLangchain";
-  else if (normalized === "langgraph") mappedKey = "siLanggraph";
-  else if (normalized === "huggingface") mappedKey = "siHuggingface";
-  else if (normalized === "chromadb") mappedKey = "siChromadb";
-  else if (normalized === "fastapi") mappedKey = "siFastapi";
-  else if (normalized === "docker") mappedKey = "siDocker";
-  else if (normalized === "celery") mappedKey = "siCelery";
-  else if (normalized === "redis") mappedKey = "siRedis";
-  else if (normalized === "git") mappedKey = "siGit";
-  else if (normalized === "mongodb") mappedKey = "siMongodb";
-  else if (normalized === "sql") mappedKey = "siPostgresql"; // fallback style
-  else if (normalized === "postgresql") mappedKey = "siPostgresql";
-  else if (normalized === "scipy") mappedKey = "siScipy";
-  else if (normalized === "jupyter") mappedKey = "siJupyter";
-  else if (normalized === "nmap") mappedKey = "siNmap";
-  else if (normalized === "owasp") mappedKey = "siOwasp";
-
-  if (mappedKey && (si as any)[mappedKey]) {
-    return (si as any)[mappedKey].path;
-  }
-  
-  return "M12 3L3 12l9 9 9-9z";
-};
 
 export default function Skills() {
   const [active, setActive] = useState("genai");

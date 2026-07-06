@@ -161,7 +161,8 @@ main {
 .nav.scrolled {
   border-color: var(--border);
   background: rgba(8,8,8,.92);
-  backdrop-filter: blur(20px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 [data-theme="light"] .nav.scrolled { background: rgba(240,242,247,.94); }
 .nav-logo {
@@ -222,7 +223,8 @@ main {
   top: 65px; left: 0; right: 0;
   z-index: 99;
   background: rgba(8,8,8,.97);
-  backdrop-filter: blur(20px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
   display: none;
   flex-direction: column;
@@ -414,9 +416,12 @@ main {
 /* ── GLASS CARD ── */
 .glass-card {
   background: rgba(255,255,255,.025);
-  backdrop-filter: blur(20px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255,255,255,.065);
   transition: background .3s, border-color .3s;
+  transform: translate3d(0,0,0);
+  will-change: transform, opacity;
 }
 .glass-card:hover {
   background: rgba(255,255,255,.055);

@@ -18,7 +18,7 @@ export default function ParticleBackground() {
     window.addEventListener("resize", resize);
     document.addEventListener("mousemove", (e) => { mp.x = e.clientX; mp.y = e.clientY; });
 
-    const pts = Array.from({ length: 90 }, () => ({
+    const pts = Array.from({ length: 50 }, () => ({
       x: Math.random()*1400, y: Math.random()*900,
       vx: (Math.random()-.5)*.44, vy: (Math.random()-.5)*.44,
       r: Math.random()*1.1+.4, a: Math.random()*.36+.08,
@@ -26,6 +26,10 @@ export default function ParticleBackground() {
 
     let raf: number;
     const draw = () => {
+      if (document.hidden) {
+        raf = requestAnimationFrame(draw);
+        return;
+      }
       cx.clearRect(0, 0, W, H);
       for (const p of pts) {
         const dx = p.x-mp.x, dy = p.y-mp.y, dd = dx*dx+dy*dy;
