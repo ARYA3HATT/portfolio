@@ -72,7 +72,7 @@ export default function Hero() {
         <div className="hero-el-6" style={{display:"flex",gap:12,justifyContent:"center",flexWrap:"wrap"}}>
           <a href="#projects" className="btn-primary">View Projects ↓</a>
           <a href="#contact"  className="btn-secondary">Get in Touch</a>
-          <a href="/resume.pdf" download="Priyanshu_Bajpai_Resume.pdf" className="btn-accent">↡ Resume</a>
+          <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="btn-accent">↡ Resume</a>
         </div>
       </div>
     </section>
