@@ -75,11 +75,6 @@ export default function Hero() {
           <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="btn-accent">↡ Resume</a>
         </div>
       </div>
-
-      <div className="hero-el-7" style={{position:"absolute",bottom:32,left:"50%",transform:"translateX(-50%)",display:"flex",flexDirection:"column",alignItems:"center",gap:8,color:"var(--dim)",fontSize:10,letterSpacing:".12em",textTransform:"uppercase"}}>
-        <div style={{width:1,height:36,background:"linear-gradient(to bottom,rgba(255,255,255,.3),transparent)"}} className="scroll-hint" />
-        Scroll
-      </div>
     </section>
   );
 }
