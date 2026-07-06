@@ -15,6 +15,41 @@ export default function ParticleBackground() {
       H = cv.height = cv.parentElement?.offsetHeight || window.innerHeight;
     };
     resize();
+
+    const isMobile = window.matchMedia("(hover: none)").matches || window.innerWidth <= 768;
+
+    if (isMobile) {
+      const ptsCount = 18;
+      const pts = Array.from({ length: ptsCount }, () => ({
+        x: Math.random() * (W || 1200),
+        y: Math.random() * (H || 800),
+        r: Math.random() * 1.1 + 0.4,
+        a: Math.random() * 0.36 + 0.08,
+      }));
+      
+      cx.clearRect(0, 0, W, H);
+      for (const p of pts) {
+        cx.beginPath();
+        cx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        cx.fillStyle = `rgba(160,170,255,${p.a})`;
+        cx.fill();
+      }
+      for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+        const dx = pts[i].x - pts[j].x;
+        const dy = pts[i].y - pts[j].y;
+        const d = Math.sqrt(dx * dx + dy * dy);
+        if (d < 145) {
+          cx.beginPath();
+          cx.moveTo(pts[i].x, pts[i].y);
+          cx.lineTo(pts[j].x, pts[j].y);
+          cx.strokeStyle = `rgba(100,110,255,${(1 - d / 145) * 0.08})`;
+          cx.lineWidth = 0.5;
+          cx.stroke();
+        }
+      }
+      return;
+    }
+
     window.addEventListener("resize", resize);
     document.addEventListener("mousemove", (e) => { mp.x = e.clientX; mp.y = e.clientY; });
 

@@ -34,6 +34,11 @@ const createPrng = (seed: number) => {
 };
 
 export default function ProjectConstellation({ visualType, projectId }: ProjectConstellationProps) {
+  const [isMobile, setIsMobile] = React.useState(false);
+  React.useEffect(() => {
+    setIsMobile(window.matchMedia("(hover: none)").matches || window.innerWidth <= 768);
+  }, []);
+
   const { nodes, connections } = React.useMemo(() => {
     const seed = getHash(projectId + visualType);
     const rand = createPrng(seed);
@@ -289,8 +294,12 @@ export default function ProjectConstellation({ visualType, projectId }: ProjectC
                   strokeWidth="1"
                   opacity={0.35}
                 >
-                  <animate attributeName="r" values={`${node.r + 2};${node.r + 8};${node.r + 2}`} dur="3s" repeatCount="indefinite" />
-                  <animate attributeName="opacity" values="0.35;0.1;0.35" dur="3s" repeatCount="indefinite" />
+                  {!isMobile && (
+                    <>
+                      <animate attributeName="r" values={`${node.r + 2};${node.r + 8};${node.r + 2}`} dur="3s" repeatCount="indefinite" />
+                      <animate attributeName="opacity" values="0.35;0.1;0.35" dur="3s" repeatCount="indefinite" />
+                    </>
+                  )}
                 </circle>
               )}
               {visualType === "scatter-outliers" && node.colorType === "emphasis" && (

@@ -5,6 +5,10 @@ import ParticleBackground from "@/components/ui/ParticleBackground";
 export default function Background() {
   const slRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
+    if (window.matchMedia("(hover: none)").matches || window.innerWidth <= 768) {
+      if (slRef.current) slRef.current.style.display = "none";
+      return;
+    }
     const fn = (e: MouseEvent) => {
       if (slRef.current) {
         slRef.current.style.background = `radial-gradient(600px circle at ${e.clientX}px ${e.clientY}px, rgba(68,102,255,.06), transparent 70%)`;

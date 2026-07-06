@@ -4,7 +4,7 @@ import { useEffect } from "react";
 export default function Cursor() {
   useEffect(() => {
     // Only run on desktop (hover-capable devices)
-    if (window.matchMedia("(hover: none)").matches) return;
+    if (window.matchMedia("(hover: none)").matches || window.innerWidth <= 768) return;
 
     // Create cursor dot
     const dot = document.createElement("div");

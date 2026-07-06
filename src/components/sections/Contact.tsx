@@ -61,7 +61,7 @@ export default function Contact() {
             </a>
 
             {/* Glass Card 4: Résumé */}
-            <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="glass-card contact-glass-card" style={{textDecoration:"none",display:"block",padding:24,position:"relative",overflow:"hidden",borderRadius:"12px",flex:"1 1 220px",maxWidth:"280px"}}>
+            <a href="/resume.pdf" download="Priyanshu_Bajpai_Resume.pdf" className="glass-card contact-glass-card" style={{textDecoration:"none",display:"block",padding:24,position:"relative",overflow:"hidden",borderRadius:"12px",flex:"1 1 220px",maxWidth:"280px"}}>
               <div style={{fontSize:10,letterSpacing:".14em",textTransform:"uppercase",color:"var(--dim)",marginBottom:6}}>Résumé</div>
               <div style={{fontFamily:"'Syne',sans-serif",fontWeight:700,fontSize:13,color:"var(--text2)",lineHeight:1.3}}>Download PDF</div>
               <span className="contact-arr" style={{display:"block",marginTop:16,textAlign:"right",fontSize:13,color:"var(--muted)"}}>↗</span>
