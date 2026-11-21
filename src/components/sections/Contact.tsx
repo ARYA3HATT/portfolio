@@ -1,73 +1,56 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { meta } from "@/data";
+import Constellation from "@/components/ui/Constellation";
+import CopyEmail from "@/components/ui/CopyEmail";
+import Reveal from "@/components/ui/Reveal";
+import { ArrowUpRight, Mail } from "@/components/icons";
 
-import type { Variants } from "framer-motion";
-const fi: Variants = { hidden:{opacity:0,y:40}, show:{opacity:1,y:0,transition:{duration:.9,ease:[.16,1,.3,1]}} };
+const links = [
+  { label: "GitHub", detail: meta.githubHandle, href: meta.github },
+  { label: "LinkedIn", detail: meta.linkedinHandle, href: meta.linkedin },
+  { label: "Résumé", detail: "PDF", href: meta.resume },
+];
 
 export default function Contact() {
   return (
-    <section id="contact" className="section">
-      <div className="section-inner">
-        <motion.div
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "-40px" }}
-          variants={fi}
-          style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", marginBottom: 48 }}
-        >
-          <div className="section-eyebrow">// 04 — Contact</div>
-          <h2 className="section-title">Let&apos;s <em>Talk</em></h2>
-        </motion.div>
+    <section id="contact" aria-labelledby="contact-title" className="section">
+      <div className="container-page">
+        <Reveal>
+          <div className="card cst-live relative overflow-hidden px-6 py-14 sm:px-12 md:py-20">
+            <Constellation
+              variant="hero"
+              seed="contact"
+              className="pointer-events-none absolute -right-28 -top-24 hidden w-[560px] opacity-50 [mask-image:radial-gradient(closest-side,#000_50%,transparent)] md:block"
+            />
+            <div className="relative">
+              <p className="eyebrow">04 — Contact</p>
+              <h2 id="contact-title" className="section-title mt-4 text-[clamp(44px,7.5vw,92px)]">
+                Let&apos;s <em>talk</em>
+              </h2>
+              <p className="mt-6 max-w-[34em] text-[17px] leading-[1.7] text-fg-2 md:text-[18px]">
+                Open to AI/ML and Data Science roles, research, and collaborations. Email is the fastest way to reach me.
+              </p>
+              <p className="status mt-6">{meta.availability}</p>
 
-        <motion.div
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "-40px" }}
-          variants={fi}
-          style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", maxWidth: 600, margin: "0 auto 40px" }}
-        >
-          <div style={{display:"inline-flex",alignItems:"center",gap:8,padding:"7px 13px",border:"1px solid var(--borderl)",fontSize:11,color:"var(--muted)",marginBottom:20}}>
-            <span className="pulse-dot" style={{width:5,height:5,borderRadius:"50%",background:"#4ade80",animation:"pulse-dot 2s infinite",flexShrink:0}} />
-            Available for AI/ML &amp; Data Science roles · internships
+              <div className="mt-10 flex flex-wrap items-center gap-3">
+                <a href={`mailto:${meta.email}`} className="btn btn-primary max-w-full">
+                  <Mail /> <span className="truncate">{meta.email}</span>
+                </a>
+                <CopyEmail email={meta.email} />
+              </div>
+
+              <ul className="mt-12 flex flex-wrap gap-x-10 gap-y-4 border-t border-border pt-8">
+                {links.map((l) => (
+                  <li key={l.label}>
+                    <a href={l.href} target="_blank" rel="noopener noreferrer" className="link-arrow text-[16px]">
+                      {l.label} <span className="font-normal text-muted">{l.detail}</span> <ArrowUpRight size={15} />
+                      <span className="sr-only">(opens in a new tab)</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
-          <p style={{color:"var(--muted)",lineHeight:1.8,fontSize:14}}>
-            Open to AI/ML and Data Science roles, research, and collaborations — let&apos;s talk.
-          </p>
-        </motion.div>
-
-        <motion.div initial="hidden" whileInView="show" viewport={{once:true,margin:"-40px"}} variants={fi} style={{transitionDelay:".1s"}}>
-          <div style={{display:"flex",flexWrap:"wrap",gap:24,justifyContent:"center",maxWidth:640,margin:"0 auto"}}>
-            {/* Glass Card 1: Email */}
-            <a href="mailto:priyanshubajpai101@gmail.com" className="glass-card contact-glass-card" style={{textDecoration:"none",display:"block",padding:24,position:"relative",overflow:"hidden",borderRadius:"12px",flex:"1 1 220px",maxWidth:"280px"}}>
-              <div style={{fontSize:10,letterSpacing:".14em",textTransform:"uppercase",color:"var(--dim)",marginBottom:6}}>Email</div>
-              <div style={{fontFamily:"'Syne',sans-serif",fontWeight:700,fontSize:13,color:"var(--text2)",lineHeight:1.3,wordBreak:"break-all"}}>priyanshubajpai101@gmail.com</div>
-              <span className="contact-arr" style={{display:"block",marginTop:16,textAlign:"right",fontSize:13,color:"var(--muted)"}}>↗</span>
-            </a>
-            
-            {/* Glass Card 2: LinkedIn */}
-            <a href={meta.linkedin} target="_blank" rel="noopener noreferrer" className="glass-card contact-glass-card" style={{textDecoration:"none",display:"block",padding:24,position:"relative",overflow:"hidden",borderRadius:"12px",flex:"1 1 220px",maxWidth:"280px"}}>
-              <div style={{fontSize:10,letterSpacing:".14em",textTransform:"uppercase",color:"var(--dim)",marginBottom:6}}>LinkedIn</div>
-              <div style={{fontFamily:"'Syne',sans-serif",fontWeight:700,fontSize:13,color:"var(--text2)",lineHeight:1.3}}>priyanshu-bajpai</div>
-              <span className="contact-arr" style={{display:"block",marginTop:16,textAlign:"right",fontSize:13,color:"var(--muted)"}}>↗</span>
-            </a>
-
-            {/* Glass Card 3: GitHub */}
-            <a href={meta.github} target="_blank" rel="noopener noreferrer" className="glass-card contact-glass-card" style={{textDecoration:"none",display:"block",padding:24,position:"relative",overflow:"hidden",borderRadius:"12px",flex:"1 1 220px",maxWidth:"280px"}}>
-              <div style={{fontSize:10,letterSpacing:".14em",textTransform:"uppercase",color:"var(--dim)",marginBottom:6}}>GitHub</div>
-              <div style={{fontFamily:"'Syne',sans-serif",fontWeight:700,fontSize:13,color:"var(--text2)",lineHeight:1.3}}>ARYA3HATT</div>
-              <span className="contact-arr" style={{display:"block",marginTop:16,textAlign:"right",fontSize:13,color:"var(--muted)"}}>↗</span>
-            </a>
-
-            {/* Glass Card 4: Résumé */}
-            <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="glass-card contact-glass-card" style={{textDecoration:"none",display:"block",padding:24,position:"relative",overflow:"hidden",borderRadius:"12px",flex:"1 1 220px",maxWidth:"280px"}}>
-              <div style={{fontSize:10,letterSpacing:".14em",textTransform:"uppercase",color:"var(--dim)",marginBottom:6}}>Résumé</div>
-              <div style={{fontFamily:"'Syne',sans-serif",fontWeight:700,fontSize:13,color:"var(--text2)",lineHeight:1.3}}>Download PDF</div>
-              <span className="contact-arr" style={{display:"block",marginTop:16,textAlign:"right",fontSize:13,color:"var(--muted)"}}>↗</span>
-            </a>
-          </div>
-        </motion.div>
+        </Reveal>
       </div>
     </section>
   );

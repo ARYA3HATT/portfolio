@@ -1,9 +1,17 @@
 import { meta } from "@/data";
+
 export default function Footer() {
   return (
-    <footer className="footer">
-      <span style={{fontFamily:"'Syne',sans-serif",fontWeight:800,fontSize:13,color:"var(--dim)"}}>{meta.name}</span>
-      <span style={{fontSize:11,letterSpacing:".06em",color:"var(--dim)"}}>© 2026 Priyanshu Bajpai · Built with Next.js, TypeScript &amp; intent</span>
+    <footer className="border-t border-border">
+      <div className="container-page flex flex-col gap-3 py-8 text-[14px] text-muted sm:flex-row sm:items-center sm:justify-between">
+        <p>
+          © {new Date().getFullYear()} {meta.name}
+        </p>
+        <p className="flex items-center gap-4">
+          <span>Built with Next.js &amp; TypeScript</span>
+          <a href="#top" className="link-arrow">Back to top ↑</a>
+        </p>
+      </div>
     </footer>
   );
 }

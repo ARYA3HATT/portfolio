@@ -1,56 +1,57 @@
-"use client";
-import { motion } from "framer-motion";
-import { about } from "@/data";
-
-import type { Variants } from "framer-motion";
-const fi: Variants = { hidden:{opacity:0,y:40}, show:{opacity:1,y:0,transition:{duration:.9,ease:[.16,1,.3,1]}} };
+import { about, openTo } from "@/data";
+import Reveal from "@/components/ui/Reveal";
+import SectionHeading from "@/components/ui/SectionHeading";
 
 export default function About() {
+  const [lede, ...rest] = about.bio;
   return (
-    <section id="about" className="section">
-      <div className="section-inner">
-        <motion.div
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "-40px" }}
-          variants={fi}
-          style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", marginBottom: 56 }}
-        >
-          <div className="section-eyebrow">// 01 — About</div>
-          <h2 className="section-title">Who I <em>Am</em></h2>
-        </motion.div>
+    <section id="about" aria-labelledby="about-title" className="section">
+      <div className="container-page grid gap-8 md:grid-cols-12 md:gap-10">
+        <div className="md:col-span-4">
+          <div className="md:sticky md:top-28">
+            <SectionHeading id="about-title" index="02" eyebrow="About" title="Who I" em="am" />
+          </div>
+        </div>
 
-        <div style={{maxWidth: 680, margin: "0 auto", display: "flex", flexDirection: "column", gap: 32}}>
-          {/* Bio paragraphs */}
-          <motion.div initial="hidden" whileInView="show" viewport={{once:true,margin:"-40px"}} variants={fi} style={{transitionDelay:".1s", textAlign: "center"}}>
-            {about.bio.map((p,i) => (
-              <p key={i} style={{color:"var(--text2)",lineHeight:2,marginBottom:16,fontSize:14}}
-                dangerouslySetInnerHTML={{__html:p.replace(/\*\*(.+?)\*\*/g,'<strong style="color:var(--text);font-weight:500">$1</strong>')}} />
-            ))}
-          </motion.div>
-
-          {/* Approach + Currently Learning Box */}
-          <motion.div initial="hidden" whileInView="show" viewport={{once:true,margin:"-40px"}} variants={fi} style={{transitionDelay:".2s"}}>
-            <div style={{display:"grid",gridTemplateColumns:"1fr",gap:1,background:"rgba(255,255,255,.04)"}}>
-              <div className="glass-card" style={{padding:"18px 16px", textAlign: "center"}}>
-                <div style={{fontSize:10,letterSpacing:".14em",textTransform:"uppercase",color:"var(--dim)",marginBottom:6}}>Approach</div>
-                <div style={{fontFamily:"'Syne',sans-serif",fontWeight:700,fontSize:13,color:"var(--text2)",lineHeight:1.3}}>{about.approach}</div>
-              </div>
-              <div className="glass-card" style={{padding:"18px 16px", display: "flex", flexDirection: "column", alignItems: "center"}}>
-                <div style={{fontSize:10,letterSpacing:".14em",textTransform:"uppercase",color:"var(--dim)",marginBottom:8}}>Currently Learning</div>
-                <div style={{display:"flex",flexWrap:"wrap",gap:6,justifyContent:"center"}}>
-                  {about.learning.map(t=>(
-                    <span key={t} style={{padding:"3px 9px",border:"1px solid var(--borderl)",fontSize:10,color:"var(--muted)"}}>{t}</span>
-                  ))}
-                </div>
-              </div>
+        <div className="md:col-span-8">
+          <Reveal>
+            <p className="text-[19px] leading-[1.6] text-fg md:text-[23px]">{lede}</p>
+            <div className="mt-5 space-y-4 text-[16px] leading-[1.75] text-fg-2 md:mt-6 md:space-y-5 md:text-[17px]">
+              {rest.map((p) => (
+                <p key={p.slice(0, 24)}>{p}</p>
+              ))}
             </div>
-          </motion.div>
+          </Reveal>
 
-          {/* Centered button */}
-          <motion.div initial="hidden" whileInView="show" viewport={{once:true,margin:"-40px"}} variants={fi} style={{transitionDelay:".3s", display: "flex", justifyContent: "center"}}>
-            <a href="mailto:priyanshubajpai101@gmail.com" className="btn-primary" style={{display:"inline-flex"}}>Get in Touch ↗</a>
-          </motion.div>
+          <Reveal>
+            <blockquote className="mt-10 border-l-2 border-accent pl-5">
+              <p className="font-display text-[20px] font-semibold leading-snug tracking-[-0.01em] text-fg md:text-[22px]">
+                {about.approach}
+              </p>
+            </blockquote>
+          </Reveal>
+
+          <div className="mt-10 grid gap-10 sm:grid-cols-2 md:mt-14 md:gap-12">
+            <Reveal>
+              <h3 className="label mb-5">Open to</h3>
+              <ul className="space-y-5">
+                {openTo.map((o) => (
+                  <li key={o.title}>
+                    <p className="font-medium text-fg">{o.title}</p>
+                    <p className="mt-1 text-[15px] leading-relaxed text-muted">{o.desc}</p>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+            <Reveal delay={0.08}>
+              <h3 className="label mb-5">Currently exploring</h3>
+              <ul className="flex flex-wrap gap-2">
+                {about.exploring.map((t) => (
+                  <li key={t} className="chip">{t}</li>
+                ))}
+              </ul>
+            </Reveal>
+          </div>
         </div>
       </div>
     </section>

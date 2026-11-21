@@ -1,79 +1,75 @@
-"use client";
-import { useEffect, useState } from "react";
-import { meta } from "@/data";
+import type { CSSProperties } from "react";
+import { highlights, meta } from "@/data";
+import Constellation from "@/components/ui/Constellation";
+import { ArrowDown, ArrowUpRight } from "@/components/icons";
+
+const step = (i: number) => ({ "--i": i }) as CSSProperties;
 
 export default function Hero() {
-  const [text, setText] = useState("");
-
-  useEffect(() => {
-    let isMounted = true;
-    let pi = 0;
-    let ci = 0;
-    let isDeleting = false;
-    let timeoutId: any;
-
-    const tick = () => {
-      if (!isMounted) return;
-      const fullText = meta.roles[pi];
-      
-      if (!isDeleting) {
-        setText(fullText.substring(0, ci + 1));
-        ci++;
-        if (ci === fullText.length) {
-          isDeleting = true;
-          timeoutId = setTimeout(tick, 1800); // Hold full text
-        } else {
-          timeoutId = setTimeout(tick, 88);
-        }
-      } else {
-        setText(fullText.substring(0, ci - 1));
-        ci--;
-        if (ci === 0) {
-          isDeleting = false;
-          pi = (pi + 1) % meta.roles.length;
-          timeoutId = setTimeout(tick, 500); // Pause before next word
-        } else {
-          timeoutId = setTimeout(tick, 48);
-        }
-      }
-    };
-
-    timeoutId = setTimeout(tick, 500);
-    return () => {
-      isMounted = false;
-      clearTimeout(timeoutId);
-    };
-  }, []);
-
   return (
-    <section id="hero" style={{minHeight:"100vh",display:"flex",alignItems:"center",justifyContent:"center",textAlign:"center",position:"relative",zIndex:10,padding:"0 24px"}}>
-      <div style={{maxWidth:860,width:"100%",margin:"0 auto"}}>
+    <section id="top" aria-labelledby="hero-title" className="relative overflow-hidden pt-28 pb-16 md:pt-44 md:pb-28">
+      <div aria-hidden="true" className="dot-grid absolute inset-0 -z-10" />
+      <div aria-hidden="true" className="cst-live pointer-events-none absolute -right-40 top-16 -z-10 hidden w-[680px] opacity-60 [mask-image:radial-gradient(closest-side,#000_55%,transparent)] lg:block xl:-right-16">
+        <Constellation variant="hero" seed="priyanshu-bajpai" className="h-auto w-full" />
+      </div>
 
-        <div className="hero-avatar hero-el-1"><span>PB</span></div>
+      <div className="container-page">
+        <p className="status rise" style={step(0)}>{meta.availability}</p>
 
-        <div className="hero-badge hero-el-2">
-          <span className="pulse-dot" />
-          Open to AI/ML &amp; Data Science roles · internships
-        </div>
-
-        <h1 className="hero-name hero-el-3" style={{marginBottom:20}}>
-          Priyanshu<br/>Bajpai
+        <h1
+          id="hero-title"
+          className="rise mt-7 font-display text-[clamp(40px,11.5vw,136px)] font-extrabold leading-[0.88] tracking-[-0.045em] text-fg"
+          style={step(1)}
+        >
+          Priyanshu
+          <br />
+          Bajpai
         </h1>
 
-        <div className="hero-el-4" style={{height:24,marginBottom:20}}>
-          <span style={{fontSize:14,letterSpacing:".04em",color:"var(--muted)"}}>{text}</span>
-          <span style={{color:"#5566ff",animation:"blink .7s infinite"}}>|</span>
-        </div>
-
-        <p className="hero-el-5" style={{maxWidth:460,margin:"0 auto 40px",color:"var(--muted)",fontSize:14,lineHeight:1.9}}>
-          I build LLM &amp; RAG systems, applied-ML models, and agentic AI pipelines. First-author on an IEEE paper (under review) on on-device RAG, with ML work spanning anomaly detection, trading signals, and multi-agent systems.
+        <p className="rise mt-7 font-display text-[clamp(20px,2.4vw,28px)] font-semibold tracking-[-0.01em] text-fg" style={step(2)}>
+          {meta.title}
+        </p>
+        <p className="rise mt-4 max-w-[36em] text-[17px] leading-[1.7] text-muted md:text-[18px]" style={step(3)}>
+          {meta.lead} {meta.proof}
         </p>
 
-        <div className="hero-el-6" style={{display:"flex",gap:12,justifyContent:"center",flexWrap:"wrap"}}>
-          <a href="#projects" className="btn-primary">View Projects ↓</a>
-          <a href="#contact"  className="btn-secondary">Get in Touch</a>
-          <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="btn-accent">↡ Resume</a>
+        <div className="rise mt-9 flex flex-wrap items-center gap-3" style={step(4)}>
+          <a href="#work" className="btn btn-primary">
+            View work <ArrowDown />
+          </a>
+          <a href={meta.resume} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+            Résumé <ArrowUpRight />
+            <span className="sr-only">(PDF, opens in a new tab)</span>
+          </a>
+          <a href="#contact" className="link-arrow ml-2 text-[15px]">
+            Get in touch
+          </a>
         </div>
+
+        <ul
+          aria-label="Selected results"
+          className="rise mt-12 grid overflow-hidden rounded-2xl border border-border sm:grid-cols-3 md:mt-24"
+          style={step(5)}
+        >
+          {highlights.map((h, i) => (
+            <li key={h.projectId} className={i > 0 ? "border-t border-border sm:border-l sm:border-t-0" : undefined}>
+              <a
+                href={`#${h.projectId}`}
+                className="group relative block h-full bg-surface p-5 transition-colors hover:bg-[var(--surface-hover)] md:p-7"
+              >
+                <span className="block font-display text-[36px] font-bold leading-none tracking-[-0.02em] text-fg md:text-[44px]">
+                  {h.value}
+                </span>
+                <span className="label mt-3 block">{h.label}</span>
+                <span className="mt-3 block text-[14px] leading-snug text-muted">{h.context}</span>
+                <ArrowDown
+                  size={16}
+                  className="absolute right-5 top-5 text-subtle opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+                />
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
