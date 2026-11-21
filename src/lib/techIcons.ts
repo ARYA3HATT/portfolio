@@ -35,6 +35,20 @@ const icons: Record<string, string> = {
   vite: siVite.path,
 };
 
-export function getIconPath(tech: string): string | null {
-  return icons[tech.toLowerCase().replace(/[^a-z0-9]/g, "")] ?? null;
+const normalise = (tech: string) => tech.toLowerCase().replace(/[^a-z0-9]/g, "");
+
+/** Sprite symbol id for a technology's logo, or null when it has none. */
+export function getIconId(tech: string): string | null {
+  const key = normalise(tech);
+  return icons[key] ? `ti-${key}` : null;
+}
+
+/** Unique logos needed for a list of technologies, for the page's SVG sprite. */
+export function spriteSymbols(techs: string[]): { id: string; path: string }[] {
+  const out = new Map<string, string>();
+  for (const t of techs) {
+    const key = normalise(t);
+    if (icons[key]) out.set(`ti-${key}`, icons[key]);
+  }
+  return [...out].map(([id, path]) => ({ id, path }));
 }

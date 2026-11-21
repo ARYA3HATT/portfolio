@@ -95,6 +95,8 @@ body {
 
 ::selection { background: color-mix(in srgb, var(--accent) 35%, transparent); color: var(--fg); }
 
+[tabindex="-1"]:focus { outline: none; }
+
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
@@ -240,6 +242,8 @@ body {
   .group:hover .cst-ring,
   .cst-live .cst-ring { animation-play-state: running; }
 }
+.cst-strong { fill: color-mix(in srgb, var(--accent) 65%, var(--fg)); }
+
 @keyframes cst-pulse {
   0%, 100% { transform: scale(1); opacity: 0.35; }
   50% { transform: scale(2.1); opacity: 0.08; }
@@ -303,6 +307,19 @@ body {
   }
 }
 @keyframes progress-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* ───────────────────────── Scroll reveal ─────────────────────────
+   Visible by default. Hidden-until-in-view only when JS is running
+   (html.js, set by the head script) and motion is allowed. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
+  }
+  .js [data-reveal]:not([data-in]) {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
 
 /* ───────────────────────── Hero entrance ───────────────────────── */
 @media (prefers-reduced-motion: no-preference) {

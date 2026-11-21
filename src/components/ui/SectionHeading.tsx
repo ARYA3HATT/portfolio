@@ -19,8 +19,9 @@ export default function SectionHeading({
       <p className="eyebrow">
         {index} — {eyebrow}
       </p>
-      <h2 id={id} className="section-title mt-4">
-        {title} <em>{em}</em>
+      <h2 id={id} aria-label={`${title} ${em}`} className="section-title mt-4">
+        {title}{" "}
+        <em>{em}</em>
       </h2>
     </Reveal>
   );

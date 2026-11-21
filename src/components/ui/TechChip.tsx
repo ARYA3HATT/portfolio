@@ -1,11 +1,14 @@
-import { getIconPath } from "@/lib/techIcons";
-import { BrandIcon } from "@/components/icons";
+import { getIconId } from "@/lib/techIcons";
 
 export function TechChip({ name }: { name: string }) {
-  const path = getIconPath(name);
+  const icon = getIconId(name);
   return (
     <li className="chip">
-      {path && <BrandIcon path={path} size={13} />}
+      {icon && (
+        <svg width="13" height="13" fill="currentColor" aria-hidden="true" focusable="false">
+          <use href={`/tech-icons.svg#${icon}`} />
+        </svg>
+      )}
       {name}
     </li>
   );

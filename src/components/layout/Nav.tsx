@@ -2,8 +2,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { toggleTheme, useTheme } from "@/lib/theme";
 import { Close, Menu, Moon, Search, Sun } from "@/components/icons";
-
-export const NAV_LINKS = ["Work", "About", "Skills", "Contact"] as const;
+import { sections as NAV_LINKS } from "@/data";
 
 export default function Nav({ onOpenMenu }: { onOpenMenu: () => void }) {
   const theme = useTheme();
@@ -40,15 +39,24 @@ export default function Nav({ onOpenMenu }: { onOpenMenu: () => void }) {
     return () => { observer.disconnect(); heroObserver.disconnect(); };
   }, []);
 
-  // Slide the underline under the active link.
+  // Slide the underline under the active link; re-measure when fonts finish
+  // loading or the nav resizes, since both change link widths.
   useLayoutEffect(() => {
     const ink = inkRef.current;
-    const link = active ? listRef.current?.querySelector<HTMLElement>(`[data-id="${active}"]`) : null;
-    if (!ink) return;
-    if (!link) { ink.style.opacity = "0"; return; }
-    ink.style.left = `${link.offsetLeft + 12}px`;
-    ink.style.width = `${link.offsetWidth - 24}px`;
-    ink.style.opacity = "1";
+    const list = listRef.current;
+    if (!ink || !list) return;
+    const place = () => {
+      const link = active ? list.querySelector<HTMLElement>(`[data-id="${active}"]`) : null;
+      if (!link) { ink.style.opacity = "0"; return; }
+      ink.style.left = `${link.offsetLeft + 12}px`;
+      ink.style.width = `${link.offsetWidth - 24}px`;
+      ink.style.opacity = "1";
+    };
+    place();
+    const ro = new ResizeObserver(place);
+    ro.observe(list);
+    document.fonts?.ready.then(place);
+    return () => ro.disconnect();
   }, [active]);
 
   useEffect(() => {

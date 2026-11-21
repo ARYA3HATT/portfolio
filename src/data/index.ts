@@ -18,6 +18,8 @@ export const meta = {
   siteUrl: "https://portfolio-pi-six-gcqnm8ofjc.vercel.app",
 };
 
+export const sections = ["Work", "About", "Skills", "Contact"] as const;
+
 export const about = {
   bio: [
     "I'm an AI/ML Engineer and Data Scientist. I build LLM and RAG systems, applied-ML models, and agentic AI pipelines — and I care most about work that actually ships and holds up under real constraints, not demos.",

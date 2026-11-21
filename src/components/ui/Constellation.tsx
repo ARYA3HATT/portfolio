@@ -14,6 +14,9 @@ const VIEWBOX: Record<"wide" | "square", { w: number; h: number }> = {
   square: { w: 400, h: 400 },
 };
 
+// One decimal place is invisible at these sizes and keeps the HTML small.
+const round = (n: number, f = 10) => Math.round(n * f) / f;
+
 function hash(str: string) {
   let h = 0;
   for (let i = 0; i < str.length; i++) h = str.charCodeAt(i) + ((h << 5) - h);
@@ -33,7 +36,7 @@ function build(variant: Variant, seed: string) {
   const nodes: Node[] = [];
   const lines: Line[] = [];
   const node = (x: number, y: number, r: number, o: number, hub = false, strong = false) => {
-    nodes.push({ x: x + (rand() - 0.5) * 6, y: y + (rand() - 0.5) * 6, r, o, hub, strong });
+    nodes.push({ x: round(x + (rand() - 0.5) * 6), y: round(y + (rand() - 0.5) * 6), r: round(r), o: round(o, 100), hub, strong });
     return nodes.length - 1;
   };
   const line = (i: number, j: number, o: number) => lines.push({ a: nodes[i], b: nodes[j], o });
@@ -157,7 +160,12 @@ export default function Constellation({
   const { w, h } = VIEWBOX[variant === "hero" ? "square" : "wide"];
   const { nodes, lines } = build(variant, seed);
   const glowId = `cst-glow-${variant}-${seed}`;
-  const strong = "color-mix(in srgb, var(--accent) 65%, var(--fg))";
+  // Batch lines into one <path> per opacity step instead of hundreds of <line>s.
+  const paths = new Map<number, string>();
+  for (const l of lines) {
+    const o = Math.round(l.o * 20) / 20;
+    paths.set(o, `${paths.get(o) ?? ""}M${l.a.x} ${l.a.y}L${l.b.x} ${l.b.y}`);
+  }
 
   return (
     <svg
@@ -182,23 +190,23 @@ export default function Constellation({
         </g>
       )}
 
-      <g stroke="var(--accent)" strokeWidth="1.2">
-        {lines.map((l, i) => (
-          <line key={i} x1={l.a.x} y1={l.a.y} x2={l.b.x} y2={l.b.y} strokeOpacity={l.o} />
+      <g stroke="var(--accent)" strokeWidth="1.2" fill="none">
+        {[...paths].map(([o, d]) => (
+          <path key={o} d={d} strokeOpacity={o} />
         ))}
       </g>
 
-      {nodes.map((n, i) => (
-        <g key={i}>
-          {n.hub && (
-            <circle className="cst-ring" cx={n.x} cy={n.y} r={n.r + 4} fill="none" stroke="var(--accent)" strokeWidth="1" />
-          )}
-          {variant === "scatter-outliers" && n.strong && (
-            <circle cx={n.x} cy={n.y} r={n.r + 6} fill="none" stroke="var(--accent)" strokeOpacity="0.4" strokeWidth="0.8" strokeDasharray="3 3" />
-          )}
-          <circle cx={n.x} cy={n.y} r={n.hub ? n.r + 1.5 : n.r} fill={n.strong ? strong : "var(--accent)"} opacity={n.strong ? 0.92 : n.o} />
-        </g>
-      ))}
+      <g fill="var(--accent)" stroke="var(--accent)" strokeWidth="0">
+        {nodes.map((n, i) => (
+          <g key={i}>
+            {n.hub && <circle className="cst-ring" cx={n.x} cy={n.y} r={round(n.r + 4)} fill="none" strokeWidth="1" />}
+            {variant === "scatter-outliers" && n.strong && (
+              <circle cx={n.x} cy={n.y} r={round(n.r + 6)} fill="none" strokeOpacity="0.4" strokeWidth="0.8" strokeDasharray="3 3" />
+            )}
+            <circle cx={n.x} cy={n.y} r={n.hub ? round(n.r + 1.5) : n.r} className={n.strong ? "cst-strong" : undefined} opacity={n.strong ? 0.92 : n.o} />
+          </g>
+        ))}
+      </g>
     </svg>
   );
 }

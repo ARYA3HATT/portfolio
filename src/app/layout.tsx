@@ -1,9 +1,8 @@
-import type { Metadata, Viewport } from "next";
+import type { Metadata } from "next";
 import { DM_Mono, DM_Sans, Syne } from "next/font/google";
 import { meta } from "@/data";
 import { themeInitScript } from "@/lib/themeScript";
 import SiteChrome from "@/components/layout/SiteChrome";
-import { MotionProvider } from "@/components/ui/Reveal";
 import "./globals.css";
 
 const syne = Syne({ subsets: ["latin"], weight: ["600", "700", "800"], variable: "--font-syne", display: "swap" });
@@ -21,13 +20,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: { type: "website", url: "/", siteName: meta.name, title, description: meta.description, locale: "en_US" },
   twitter: { card: "summary_large_image", title, description: meta.description },
-};
-
-export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#07080b" },
-    { media: "(prefers-color-scheme: light)", color: "#f6f7fa" },
-  ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -50,10 +42,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <div aria-hidden="true" className="ambient" />
         <div aria-hidden="true" className="scroll-progress" />
-        <MotionProvider>
-          <SiteChrome />
-          {children}
-        </MotionProvider>
+        <SiteChrome />
+        {children}
       </body>
     </html>
   );

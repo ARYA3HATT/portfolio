@@ -21,9 +21,8 @@ export default function Hero() {
           className="rise mt-7 font-display text-[clamp(40px,11.5vw,136px)] font-extrabold leading-[0.88] tracking-[-0.045em] text-fg"
           style={step(1)}
         >
-          Priyanshu
-          <br />
-          Bajpai
+          <span className="block">Priyanshu</span>{" "}
+          <span className="block">Bajpai</span>
         </h1>
 
         <p className="rise mt-7 font-display text-[clamp(20px,2.4vw,28px)] font-semibold tracking-[-0.01em] text-fg" style={step(2)}>

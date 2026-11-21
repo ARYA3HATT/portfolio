@@ -1,6 +1,6 @@
 "use client";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { meta, projects } from "@/data";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { meta, projects, sections } from "@/data";
 import { toggleTheme, useTheme } from "@/lib/theme";
 import { ArrowUpRight, FileText, Hash, Mail, Moon, Sun } from "@/components/icons";
 
@@ -12,18 +12,28 @@ export default function CommandMenu({ onClose }: { onClose: () => void }) {
   const theme = useTheme();
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
+  const restoreFocus = useRef(true);
 
   const items = useMemo<Item[]>(() => {
+    // Navigating moves focus to the destination (so keyboard users land there)
+    // instead of bouncing back to the button that opened the menu.
     const jump = (id: string) => () => {
+      restoreFocus.current = false;
       onClose();
-      document.getElementById(id)?.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth" });
+      requestAnimationFrame(() => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth" });
+        if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
+        el.focus({ preventScroll: true });
+      });
     };
     const open = (url: string) => () => {
       onClose();
       window.open(url, "_blank", "noopener,noreferrer");
     };
     return [
-      ...["Work", "About", "Skills", "Contact"].map((s) => ({
+      ...sections.map((s) => ({
         id: `section-${s}`, label: s, group: "Section", icon: <Hash />, run: jump(s.toLowerCase()),
       })),
       ...projects.map((p) => ({ id: `project-${p.id}`, label: p.name, group: "Project", icon: <Hash />, run: jump(p.id) })),
@@ -53,7 +63,7 @@ export default function CommandMenu({ onClose }: { onClose: () => void }) {
     root.style.overflow = "hidden";
     return () => {
       root.style.overflow = prev;
-      opener?.focus?.();
+      if (restoreFocus.current) opener?.focus?.({ preventScroll: true });
     };
   }, []);
 
@@ -78,13 +88,15 @@ export default function CommandMenu({ onClose }: { onClose: () => void }) {
         role="dialog"
         aria-modal="true"
         aria-label="Command menu"
+        onKeyDown={onKeyDown}
+        // Clicking anywhere in the dialog keeps focus in the search input.
+        onMouseDown={(e) => (e.target as HTMLElement).tagName !== "INPUT" && e.preventDefault()}
         className="cmd-in w-full max-w-[560px] overflow-hidden rounded-2xl border border-border-strong bg-card shadow-2xl shadow-black/40"
       >
         <input
           autoFocus
           value={query}
           onChange={(e) => { setQuery(e.target.value); setActive(0); }}
-          onKeyDown={onKeyDown}
           placeholder="Jump to a section, project or link…"
           role="combobox"
           aria-expanded="true"

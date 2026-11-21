@@ -23,8 +23,9 @@ export default function Contact() {
             />
             <div className="relative">
               <p className="eyebrow">04 — Contact</p>
-              <h2 id="contact-title" className="section-title mt-4 text-[clamp(44px,7.5vw,92px)]">
-                Let&apos;s <em>talk</em>
+              <h2 id="contact-title" aria-label="Let's talk" className="section-title mt-4 text-[clamp(44px,7.5vw,92px)]">
+                Let&apos;s{" "}
+                <em>talk</em>
               </h2>
               <p className="mt-6 max-w-[34em] text-[17px] leading-[1.7] text-fg-2 md:text-[18px]">
                 Open to AI/ML and Data Science roles, research, and collaborations. Email is the fastest way to reach me.

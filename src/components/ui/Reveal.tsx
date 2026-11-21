@@ -1,15 +1,18 @@
 "use client";
-import { motion, MotionConfig } from "framer-motion";
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
-const EASE = [0.16, 1, 0.3, 1] as const;
-
-/** Respect the visitor's OS "reduce motion" setting for every framer-motion animation. */
-export function MotionProvider({ children }: { children: ReactNode }) {
-  return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
+declare global {
+  interface Window {
+    __revealReady?: boolean;
+  }
 }
 
-/** Fades content up once as it scrolls into view. */
+/**
+ * Fades content up once as it scrolls into view.
+ * Progressive enhancement: the server renders content fully visible. It is only
+ * hidden-until-revealed when <html> has the `js` class (set by the head script),
+ * and never under prefers-reduced-motion. See `[data-reveal]` in globals.css.
+ */
 export default function Reveal({
   children,
   delay = 0,
@@ -19,15 +22,28 @@ export default function Reveal({
   delay?: number;
   className?: string;
 }) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    window.__revealReady = true;
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          el.dataset.in = "";
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "0px 0px -60px 0px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.7, ease: EASE, delay }}
-    >
+    <div ref={ref} data-reveal="" className={className} style={delay ? { transitionDelay: `${delay}s` } : undefined}>
       {children}
-    </motion.div>
+    </div>
   );
 }

@@ -77,7 +77,7 @@ function FeaturedProject({ project: p }: { project: Project }) {
 
         <div className="flex flex-col gap-7 md:col-span-7 md:gap-8 md:border-l md:border-border md:pl-12">
           <Payoff project={p} />
-          <ExpandableText text={p.overview} />
+          <ExpandableText text={p.overview} subject={p.name} />
           <div>
             <p className="label mb-3">Stack</p>
             <TechList items={p.stack} label={`${p.name} tech stack`} />

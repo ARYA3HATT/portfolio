@@ -44,12 +44,3 @@ export const FileText = (p: IconProps) => (
   </Icon>
 );
 export const Hash = (p: IconProps) => <Icon {...p}><path d="M5 9h14M5 15h14M10 3 8 21M16 3l-2 18" /></Icon>;
-
-// Brand marks (filled paths from simple-icons, rendered in currentColor).
-export function BrandIcon({ path, size = 16 }: { path: string; size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
-      <path d={path} />
-    </svg>
-  );
-}
