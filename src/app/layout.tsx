@@ -3,6 +3,7 @@ import { DM_Mono, DM_Sans, Syne } from "next/font/google";
 import { meta } from "@/data";
 import { themeInitScript } from "@/lib/themeScript";
 import SiteChrome from "@/components/layout/SiteChrome";
+import PointerLight from "@/components/ui/PointerLight";
 import "./globals.css";
 
 const syne = Syne({ subsets: ["latin"], weight: ["600", "700", "800"], variable: "--font-syne", display: "swap" });
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <div aria-hidden="true" className="ambient" />
         <div aria-hidden="true" className="scroll-progress" />
         <SiteChrome />
+        <PointerLight />
         {children}
       </body>
     </html>

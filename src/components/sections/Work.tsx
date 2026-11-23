@@ -52,7 +52,7 @@ function FeaturedProject({ project: p }: { project: Project }) {
       <article
         id={p.id}
         aria-labelledby={`${p.id}-title`}
-        className="card group grid scroll-mt-24 gap-7 overflow-hidden p-5 sm:p-8 md:grid-cols-12 md:gap-12 md:p-10"
+        className="card group grid scroll-mt-24 gap-7 p-5 sm:p-8 md:grid-cols-12 md:gap-12 md:p-10"
       >
         <div className="flex flex-col md:col-span-5">
           <Constellation variant={p.visualType} seed={p.id} className="-mx-3 -mt-2 mb-4 h-24 w-[calc(100%+24px)] sm:h-32 md:mb-5 md:h-44" />
@@ -95,12 +95,14 @@ function ProjectCard({ project: p }: { project: Project }) {
   return (
     <li>
       <Reveal className="h-full">
-        <article id={p.id} aria-labelledby={`${p.id}-title`} className="card group relative flex h-full scroll-mt-24 flex-col overflow-hidden p-6 md:p-7">
-          <Constellation
-            variant="generic"
-            seed={p.id}
-            className="pointer-events-none absolute inset-x-0 top-0 h-28 w-full opacity-35 [mask-image:linear-gradient(to_bottom,#000,transparent)]"
-          />
+        <article id={p.id} aria-labelledby={`${p.id}-title`} className="card group relative flex h-full scroll-mt-24 flex-col p-6 md:p-7">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
+            <Constellation
+              variant="generic"
+              seed={p.id}
+              className="absolute inset-x-0 top-0 h-28 w-full opacity-35 [mask-image:linear-gradient(to_bottom,#000,transparent)]"
+            />
+          </div>
           <div className="relative flex items-baseline justify-between gap-4">
             <p className="label text-accent-fg">{categoryLabels[p.category]}</p>
             <p className="font-mono text-[12px] text-subtle">{p.status[0]}</p>

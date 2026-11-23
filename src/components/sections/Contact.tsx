@@ -15,12 +15,14 @@ export default function Contact() {
     <section id="contact" aria-labelledby="contact-title" className="section">
       <div className="container-page">
         <Reveal>
-          <div className="card cst-live relative overflow-hidden px-6 py-14 sm:px-12 md:py-20">
-            <Constellation
-              variant="hero"
-              seed="contact"
-              className="pointer-events-none absolute -right-28 -top-24 hidden w-[560px] opacity-50 [mask-image:radial-gradient(closest-side,#000_50%,transparent)] md:block"
-            />
+          <div className="card cst-live relative px-6 py-14 sm:px-12 md:py-20">
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
+              <Constellation
+                variant="hero"
+                seed="contact"
+                className="absolute -right-28 -top-24 hidden w-[560px] opacity-50 [mask-image:radial-gradient(closest-side,#000_50%,transparent)] md:block"
+              />
+            </div>
             <div className="relative">
               <p className="eyebrow">04 — Contact</p>
               <h2 id="contact-title" aria-label="Let's talk" className="section-title mt-4 text-[clamp(44px,7.5vw,92px)]">

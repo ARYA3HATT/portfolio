@@ -231,6 +231,44 @@ body {
 }
 .card:hover { border-color: var(--border-strong); }
 
+/* ───────────────────────── Pointer light ─────────────────────────
+   PointerLight.tsx writes --lx/--ly (cursor position inside the hovered
+   .card / [data-light]). ::before = accent ring drawn over the 1px border,
+   lit around the cursor (cards must not clip overflow, or the ring is cut —
+   clip decorative children with their own rounded wrapper instead);
+   ::after = faint wash under the content (isolation keeps it above the
+   card's own background but below its children). Mouse/trackpad only. */
+.card { isolation: isolate; }
+@media (hover: hover) and (pointer: fine) {
+  .card::before,
+  .card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .card::before {
+    z-index: 2;
+    inset: -1px; /* sits exactly on the 1px border */
+    padding: 1px;
+    background: radial-gradient(240px circle at var(--lx, 50%) var(--ly, 0px),
+      color-mix(in srgb, var(--accent-fg) 55%, var(--fg)), var(--accent) 35%, transparent 80%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+  .card::after {
+    z-index: -1;
+    background: radial-gradient(480px circle at var(--lx, 50%) var(--ly, 0px),
+      color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%);
+  }
+  .card:hover::before,
+  .card:hover::after { opacity: 1; }
+}
+
 /* ───────────────────────── Constellation visuals ───────────────────────── */
 .cst-ring {
   transform-box: fill-box;
