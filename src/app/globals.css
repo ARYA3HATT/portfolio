@@ -366,6 +366,39 @@ body {
   opacity: 0.6;
 }
 
+/* ───────────────────────── Footer wordmark ─────────────────────────
+   Name set edge to edge (font-size tuned so "Priyanshu Bajpai" fills
+   .container-page), cropped at ~0.72em so the page bottom cuts the letters.
+   Faint fill fading downward; under a mouse the letters light up around the
+   cursor (--lx/--ly from PointerLight via [data-light]). */
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: 800;
+  /* "Priyanshu Bajpai" in Syne 800 at this tracking is ~12.6em wide; divide the
+     container's inner width (viewport minus .container-page padding) by 12.8. */
+  font-size: min(calc((100vw - 64px) / 12.8), 85px);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+  height: 0.72em;
+  overflow: hidden;
+  user-select: none;
+  color: transparent;
+  background-image: linear-gradient(to bottom, var(--border-strong), transparent 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+@media (width < 40rem) {
+  .wordmark { font-size: calc((100vw - 40px) / 12.8); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .wordmark:hover {
+    background-image:
+      radial-gradient(240px circle at var(--lx, -999px) var(--ly, -999px), var(--accent-fg), transparent 70%),
+      linear-gradient(to bottom, var(--border-strong), transparent 92%);
+  }
+}
+
 /* ───────────────────────── Scroll progress (CSS-only) ───────────────────────── */
 .scroll-progress { display: none; }
 @supports (animation-timeline: scroll()) {
