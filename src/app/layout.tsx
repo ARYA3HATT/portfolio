@@ -4,6 +4,7 @@ import { meta } from "@/data";
 import { themeInitScript } from "@/lib/themeScript";
 import SiteChrome from "@/components/layout/SiteChrome";
 import PointerLight from "@/components/ui/PointerLight";
+import FlowController from "@/components/ui/FlowController";
 import "./globals.css";
 
 const syne = Syne({ subsets: ["latin"], weight: ["600", "700", "800"], variable: "--font-syne", display: "swap" });
@@ -45,6 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <div aria-hidden="true" className="scroll-progress" />
         <SiteChrome />
         <PointerLight />
+        <FlowController />
         {children}
       </body>
     </html>

@@ -20,6 +20,7 @@ export default function Contact() {
               <Constellation
                 variant="hero"
                 seed="contact"
+                flow="always"
                 className="absolute -right-28 -top-24 hidden w-[560px] opacity-50 [mask-image:radial-gradient(closest-side,#000_50%,transparent)] md:block"
               />
             </div>

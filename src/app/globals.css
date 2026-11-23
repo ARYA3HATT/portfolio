@@ -282,6 +282,43 @@ body {
 }
 .cst-strong { fill: color-mix(in srgb, var(--accent) 65%, var(--fg)); }
 
+/* ───────────────────────── Living visuals ─────────────────────────
+   Constellation.tsx + FlowController.tsx; see docs/interactions.md.
+   Never set CSS `opacity` on SMIL-animated elements (packet <g>, .cst-hit):
+   CSS beats SVG presentation attributes and would freeze the animation. */
+.cst-flow { opacity: 0; transition: opacity 0.35s; }
+.cst-flowing .cst-flow { opacity: 1; }
+.cst-route {
+  fill: none;
+  stroke: var(--accent-fg);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-opacity: 0.35;
+}
+.cst-halo { fill: var(--accent); fill-opacity: 0.3; }
+.cst-core { fill: color-mix(in srgb, var(--accent-fg) 45%, var(--fg)); }
+.cst-scan { stroke: var(--accent-fg); stroke-width: 1; stroke-opacity: 0.55; }
+.cst-hit { fill: none; stroke: var(--accent-fg); stroke-width: 1.2; }
+
+/* Draw-in: the first time the surrounding <Reveal> enters view, edges trace
+   themselves and nodes pop in left → right (--d = node x / width). */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] .cst-edges path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1.8s var(--ease-out-expo) 0.1s;
+  }
+  .js [data-reveal]:not([data-in]) .cst-edges path { stroke-dashoffset: 1; }
+  .js [data-reveal] .cst-node {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: opacity 0.5s ease, transform 0.7s var(--ease-out-expo);
+    transition-delay: calc(var(--d, 0) * 0.8s + 0.1s);
+  }
+  .js [data-reveal]:not([data-in]) .cst-node { opacity: 0; transform: scale(0.2); }
+}
+
 @keyframes cst-pulse {
   0%, 100% { transform: scale(1); opacity: 0.35; }
   50% { transform: scale(2.1); opacity: 0.08; }

@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import { highlights, meta } from "@/data";
 import Constellation from "@/components/ui/Constellation";
 import CountUp from "@/components/ui/CountUp";
+import Reveal from "@/components/ui/Reveal";
 import { ArrowDown, ArrowUpRight } from "@/components/icons";
 
 const step = (i: number) => ({ "--i": i }) as CSSProperties;
@@ -11,7 +12,9 @@ export default function Hero() {
     <section id="top" aria-labelledby="hero-title" className="relative overflow-hidden pt-28 pb-16 md:pt-36 md:pb-24">
       <div aria-hidden="true" className="dot-grid absolute inset-0 -z-10" />
       <div aria-hidden="true" className="cst-live pointer-events-none absolute -right-40 top-16 -z-10 hidden w-[680px] opacity-60 [mask-image:radial-gradient(closest-side,#000_55%,transparent)] lg:block xl:-right-16">
-        <Constellation variant="hero" seed="priyanshu-bajpai" className="h-auto w-full" />
+        <Reveal>
+          <Constellation variant="hero" seed="priyanshu-bajpai" flow="always" className="h-auto w-full" />
+        </Reveal>
       </div>
 
       <div className="container-page">
