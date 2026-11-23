@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { highlights, meta } from "@/data";
 import Constellation from "@/components/ui/Constellation";
+import CountUp from "@/components/ui/CountUp";
 import { ArrowDown, ArrowUpRight } from "@/components/icons";
 
 const step = (i: number) => ({ "--i": i }) as CSSProperties;
@@ -58,7 +59,8 @@ export default function Hero() {
                 className="group relative block h-full bg-surface p-5 transition-colors hover:bg-[var(--surface-hover)] md:p-7"
               >
                 <span className="block font-display text-[36px] font-bold leading-none tracking-[-0.02em] text-fg md:text-[44px]">
-                  {h.value}
+                  {/* waits for the strip's entrance animation (.rise, step 6) */}
+                  <CountUp value={h.value} delay={500 + i * 120} />
                 </span>
                 <span className="label mt-3 block">{h.label}</span>
                 <span className="mt-3 block text-[14px] leading-snug text-muted">{h.context}</span>

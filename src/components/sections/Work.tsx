@@ -1,5 +1,6 @@
 import { categoryLabels, projects, type Project } from "@/data";
 import Constellation from "@/components/ui/Constellation";
+import CountUp from "@/components/ui/CountUp";
 import ExpandableText from "@/components/ui/ExpandableText";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -25,7 +26,9 @@ function Payoff({ project }: { project: Project }) {
           {project.results.map((m) => (
             <div key={m.label} className="flex flex-col-reverse">
               <dt className="label mt-2">{m.label}</dt>
-              <dd className="font-display text-[34px] font-bold leading-none tracking-[-0.02em] text-fg md:text-[48px]">{m.value}</dd>
+              <dd className="font-display text-[34px] font-bold leading-none tracking-[-0.02em] text-fg md:text-[48px]">
+                <CountUp value={m.value} />
+              </dd>
             </div>
           ))}
         </dl>
