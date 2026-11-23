@@ -91,7 +91,8 @@ the class `.cst-intro`, which plays the same draw-in once as a CSS animation on 
 
 Every variant defines **routes**: ordered node paths that packets travel. Each packet (soft halo +
 bright core) moves with SVG `<animateMotion>`, fades in and out at its ends, and rests between
-loops; routes are staggered so the visual never pulses in sync. The route itself is drawn as a
+loops; routes are staggered so the visual never pulses in sync. A variant with a single route
+(e.g. `series-line`) gets a second packet half a loop behind, so the line is never empty. The route itself is drawn as a
 brighter overlay while flowing.
 
 | `visualType` | What the flow shows | Use for |

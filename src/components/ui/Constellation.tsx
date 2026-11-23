@@ -234,6 +234,8 @@ export default function Constellation({
     const offset = round(((r * 0.37) % 1) * dur, 100);
     flows.push(<path key={`route-${r}`} d={d} className="cst-route" />);
     flows.push(<Packet key={`packet-${r}`} d={d} dur={dur} offset={offset} />);
+    // A lone route would sit empty during each packet's rest; send a second one half a loop behind.
+    if (routes.length === 1) flows.push(<Packet key={`packet-${r}-b`} d={d} dur={dur} offset={round(offset + dur / 2, 100)} />);
   });
 
   // Anomaly detection: a scan line sweeps the field; each outlier flashes as it's passed.
