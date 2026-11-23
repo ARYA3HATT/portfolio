@@ -13,6 +13,7 @@ export default function CommandMenu({ onClose }: { onClose: () => void }) {
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const restoreFocus = useRef(true);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   const items = useMemo<Item[]>(() => {
     // Navigating moves focus to the destination (so keyboard users land there)
@@ -24,7 +25,12 @@ export default function CommandMenu({ onClose }: { onClose: () => void }) {
         const el = document.getElementById(id);
         if (!el) return;
         el.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth" });
-        if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
+        // Temporarily focusable so keyboard users land here; cleaned up as soon as focus moves on.
+        if (!el.hasAttribute("tabindex")) {
+          el.setAttribute("tabindex", "-1");
+          el.dataset.jumpTarget = "";
+          el.addEventListener("blur", () => { el.removeAttribute("tabindex"); delete el.dataset.jumpTarget; }, { once: true });
+        }
         el.focus({ preventScroll: true });
       });
     };
@@ -71,13 +77,22 @@ export default function CommandMenu({ onClose }: { onClose: () => void }) {
     if (current) document.getElementById(`cmd-${current.id}`)?.scrollIntoView({ block: "nearest" });
   }, [current]);
 
-  const onKeyDown = (e: React.KeyboardEvent) => {
+  // Keys are handled at window level while the menu is open, so they work wherever focus is
+  // (e.g. after clicking the list's scrollbar). The ref always holds the latest handler.
+  const onKeyDown = (e: KeyboardEvent) => {
     if (e.key === "ArrowDown") { e.preventDefault(); setActive((a) => Math.min(a + 1, results.length - 1)); }
     else if (e.key === "ArrowUp") { e.preventDefault(); setActive((a) => Math.max(a - 1, 0)); }
     else if (e.key === "Enter") { e.preventDefault(); current?.run(); }
     else if (e.key === "Escape") { e.preventDefault(); onClose(); }
-    else if (e.key === "Tab") { e.preventDefault(); } // the input is the only stop: keep focus inside the dialog
+    else if (e.key === "Tab") { e.preventDefault(); inputRef.current?.focus(); } // the input is the only stop
   };
+  const keyHandler = useRef(onKeyDown);
+  useEffect(() => { keyHandler.current = onKeyDown; });
+  useEffect(() => {
+    const listener = (e: KeyboardEvent) => keyHandler.current(e);
+    window.addEventListener("keydown", listener);
+    return () => window.removeEventListener("keydown", listener);
+  }, []);
 
   return (
     <div
@@ -88,12 +103,10 @@ export default function CommandMenu({ onClose }: { onClose: () => void }) {
         role="dialog"
         aria-modal="true"
         aria-label="Command menu"
-        onKeyDown={onKeyDown}
-        // Clicking anywhere in the dialog keeps focus in the search input.
-        onMouseDown={(e) => (e.target as HTMLElement).tagName !== "INPUT" && e.preventDefault()}
         className="cmd-in w-full max-w-[560px] overflow-hidden rounded-2xl border border-border-strong bg-card shadow-2xl shadow-black/40"
       >
         <input
+          ref={inputRef}
           autoFocus
           value={query}
           onChange={(e) => { setQuery(e.target.value); setActive(0); }}

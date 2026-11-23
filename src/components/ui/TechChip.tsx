@@ -1,4 +1,5 @@
 import { getIconId } from "@/lib/techIcons";
+import { spriteHref } from "@/lib/techSprite";
 
 export function TechChip({ name }: { name: string }) {
   const icon = getIconId(name);
@@ -6,7 +7,7 @@ export function TechChip({ name }: { name: string }) {
     <li className="chip">
       {icon && (
         <svg width="13" height="13" fill="currentColor" aria-hidden="true" focusable="false">
-          <use href={`/tech-icons.svg#${icon}`} />
+          <use href={`${spriteHref}#${icon}`} />
         </svg>
       )}
       {name}

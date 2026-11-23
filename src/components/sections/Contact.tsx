@@ -4,6 +4,8 @@ import CopyEmail from "@/components/ui/CopyEmail";
 import Reveal from "@/components/ui/Reveal";
 import { ArrowUpRight, Mail } from "@/components/icons";
 
+const HEADING = { title: "Let's", em: "talk" };
+
 const links = [
   { label: "GitHub", detail: meta.githubHandle, href: meta.github },
   { label: "LinkedIn", detail: meta.linkedinHandle, href: meta.linkedin },
@@ -26,9 +28,9 @@ export default function Contact() {
             </div>
             <div className="relative">
               <p className="eyebrow">04 — Contact</p>
-              <h2 id="contact-title" aria-label="Let's talk" className="section-title mt-4 text-[clamp(44px,7.5vw,92px)]">
-                Let&apos;s{" "}
-                <em>talk</em>
+              <h2 id="contact-title" aria-label={`${HEADING.title} ${HEADING.em}`} className="section-title mt-4 text-[clamp(44px,7.5vw,92px)]">
+                {HEADING.title}{" "}
+                <em>{HEADING.em}</em>
               </h2>
               <p className="mt-6 max-w-[34em] text-[17px] leading-[1.7] text-fg-2 md:text-[18px]">
                 Open to AI/ML and Data Science roles, research, and collaborations. Email is the fastest way to reach me.

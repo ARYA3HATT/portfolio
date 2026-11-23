@@ -2,12 +2,14 @@
 import { useEffect, useId, useRef, useState } from "react";
 
 /**
- * Shows the first few lines of a long paragraph with a "Read more" toggle.
- * The toggle only appears when the text is actually cut off.
+ * Shows the first 2 (mobile) / 3 (desktop) lines of a long paragraph with a "Read more"
+ * toggle. The toggle appears only when the text is actually cut off. Without JS the
+ * clamp doesn't apply and the toggle is hidden (`.read-clamp` / `.js-only` in globals.css).
  */
 export default function ExpandableText({ text, subject }: { text: string; subject: string }) {
   const [open, setOpen] = useState(false);
-  const [clipped, setClipped] = useState(true);
+  // Best guess before measuring (~3 desktop lines), so the first render rarely changes.
+  const [clipped, setClipped] = useState(text.length > 200);
   const ref = useRef<HTMLParagraphElement>(null);
   const id = useId();
 
@@ -21,11 +23,7 @@ export default function ExpandableText({ text, subject }: { text: string; subjec
 
   return (
     <div>
-      <p
-        ref={ref}
-        id={id}
-        className={`text-[15.5px] leading-[1.75] text-fg-2 ${open ? "" : "line-clamp-2 md:line-clamp-3"}`}
-      >
+      <p ref={ref} id={id} className={`text-[15.5px] leading-[1.75] text-fg-2 ${open ? "" : "read-clamp"}`}>
         {text}
       </p>
       {(clipped || open) && (
@@ -34,7 +32,7 @@ export default function ExpandableText({ text, subject }: { text: string; subjec
           aria-expanded={open}
           aria-controls={id}
           onClick={() => setOpen((v) => !v)}
-          className="mt-2 inline-flex min-h-[32px] items-center font-mono text-[12px] uppercase tracking-[0.12em] text-accent-fg underline-offset-4 hover:underline"
+          className="js-only mt-2 min-h-[32px] items-center font-mono text-[12px] uppercase tracking-[0.12em] text-accent-fg underline-offset-4 hover:underline"
         >
           {open ? "Show less" : "Read more"}
           <span className="sr-only"> about {subject}</span>

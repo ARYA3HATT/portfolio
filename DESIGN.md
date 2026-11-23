@@ -90,9 +90,9 @@ Section eyebrows are numbered in page order: `01 — Selected work`, `02 — Abo
 - **Hero:** elements rise in once on load, 80ms stagger (`.rise`, `--i`); the name's lines slide
   up from behind their own clipping edge; result numbers count up (staggered 120ms).
 - **Sections:** `Reveal` fades content up 24px once when it enters the viewport (IntersectionObserver
-  + CSS, no animation library). Progressive enhancement: content is visible in the server HTML and
-  only hidden-until-revealed when `<html class="js">` is set by the head script; if the app hasn't
-  hydrated within 3s the class is removed so nothing stays invisible.
+  + CSS, no animation library). Progressive enhancement: content is visible in the server HTML;
+  after hydration only content that starts *off screen* is hidden until it scrolls in, so nothing the
+  visitor can already see is ever hidden.
 - **Ambient:** two blurred accent orbs drift over 40–48s.
 - **Scroll progress:** 2px accent bar driven by CSS `animation-timeline: scroll()`; hidden where
   unsupported.

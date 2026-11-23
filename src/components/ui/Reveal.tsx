@@ -1,17 +1,33 @@
 "use client";
 import { useEffect, useRef, type ReactNode } from "react";
 
-declare global {
-  interface Window {
-    __revealReady?: boolean;
-  }
+// One observer shared by every <Reveal> on the page.
+let sharedObserver: IntersectionObserver | null = null;
+function observer() {
+  sharedObserver ??= new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const el = entry.target as HTMLElement;
+        el.dataset.in = "";
+        delete el.dataset.pending;
+        sharedObserver?.unobserve(el);
+      }
+    },
+    // A share of the element (not a pixel margin), so even short blocks at the very
+    // bottom of the page can trigger.
+    { threshold: 0.1 },
+  );
+  return sharedObserver;
 }
 
 /**
  * Fades content up once as it scrolls into view.
- * Progressive enhancement: the server renders content fully visible. It is only
- * hidden-until-revealed when <html> has the `js` class (set by the head script),
- * and never under prefers-reduced-motion. See `[data-reveal]` in globals.css.
+ *
+ * Progressive enhancement: the server HTML is fully visible. After hydration, only
+ * content that is NOT already on screen is marked `data-pending` (hidden, see
+ * "Scroll reveal" in globals.css) until it scrolls in. Anything the visitor can already
+ * see is never hidden. Under reduced motion `data-pending` has no visual effect.
  */
 export default function Reveal({
   children,
@@ -25,20 +41,17 @@ export default function Reveal({
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    window.__revealReady = true;
     const el = ref.current;
     if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          el.dataset.in = "";
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "0px 0px -60px 0px" },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
+    const r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight && r.bottom > 0) {
+      el.dataset.in = ""; // already visible: leave it exactly as rendered
+      return;
+    }
+    el.dataset.pending = "";
+    const io = observer();
+    io.observe(el);
+    return () => io.unobserve(el);
   }, []);
 
   return (

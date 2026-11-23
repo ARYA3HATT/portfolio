@@ -1,17 +1,12 @@
-import { projects, skills } from "@/data";
-import { spriteSymbols } from "@/lib/techIcons";
+import { spriteMarkup } from "@/lib/techSprite";
 
-// Every brand logo used on the site, served once as a cacheable SVG sprite
-// (built at compile time). Chips reference symbols with <use href="/tech-icons.svg#id">,
-// so logo paths never bloat the page HTML.
+// Every brand logo used on the site, served once as an SVG sprite built at compile time.
+// Chips reference it as `${spriteHref}#ti-<name>`; the href carries a content hash
+// (lib/techSprite.ts), so the file can be cached forever.
 export const dynamic = "force-static";
 
 export function GET() {
-  const symbols = spriteSymbols([...skills.flatMap((g) => g.chips), ...projects.flatMap((p) => p.stack)]);
-  const body = `<svg xmlns="http://www.w3.org/2000/svg">${symbols
-    .map((s) => `<symbol id="${s.id}" viewBox="0 0 24 24"><path d="${s.path}"/></symbol>`)
-    .join("")}</svg>`;
-  return new Response(body, {
-    headers: { "Content-Type": "image/svg+xml", "Cache-Control": "public, max-age=86400" },
+  return new Response(spriteMarkup, {
+    headers: { "Content-Type": "image/svg+xml", "Cache-Control": "public, max-age=31536000, immutable" },
   });
 }

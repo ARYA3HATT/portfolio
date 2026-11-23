@@ -7,7 +7,7 @@ the add-a-project workflow is in [`AGENTS.md`](../AGENTS.md).
 **Ground rules every feature here follows**
 
 1. **Progressive enhancement.** The server HTML is complete and fully visible. Motion is
-   layered on top only when JavaScript is running (`<html class="js">`).
+   layered on top only after the app hydrates, and never hides anything already on screen.
 2. **Reduced motion is respected.** With the OS "reduce motion" setting, every animation below
    is off and the page shows its final state.
 3. **Accent only.** All light, glow and packets use `--accent` / `--accent-fg`. No new hues.
@@ -83,8 +83,9 @@ identical on every render. It has three layers:
 
 When the surrounding `<Reveal>` gets `data-in`, edges trace themselves (each edge path has
 `pathLength={1}`; `stroke-dashoffset` animates 1 → 0 over 1.8 s) and nodes pop in from left to
-right (`--d` = node x ÷ width drives `transition-delay`). A visual that isn't inside a `<Reveal>`
-simply renders fully drawn.
+right (`--d` = node x ÷ width drives `transition-delay`). This only happens for visuals that
+start off screen (Reveal marks them `data-pending`). A visual that starts on screen (the hero) uses
+the class `.cst-intro`, which plays the same draw-in once as a CSS animation on page load.
 
 ### 4b. Flow — packets that follow the real architecture
 
@@ -141,16 +142,24 @@ decorative (`aria-hidden`); the real name is in the © line.
   about 12.6 em wide. If `meta.name` changes, re-measure and update the divisor in
   `globals.css`; the text must not exceed the container (no horizontal scroll).
 - Lit by the cursor through `data-light` (feature 3).
-- **Not wrapped in `<Reveal>`**: it is the last ~60 px of the page, so it could never cross
-  Reveal's in-view threshold (`rootMargin: -60px` at the bottom) and would stay invisible.
-  The same applies to anything short placed at the very end of the page.
+- Not wrapped in `<Reveal>`: it should simply be there when you reach the bottom. (Reveal triggers
+  when 10% of an element is visible, so short blocks at the very end of the page are safe too; an
+  older pixel-margin version could leave them hidden forever.)
 
 ## Scroll reveal (supporting)
 
-`<Reveal>` fades content up 24 px once when it enters view, using an IntersectionObserver plus
-CSS, with no animation library. Content is only hidden-until-revealed under
-`<html class="js">`. The head script (`lib/themeScript.ts`) adds that class and removes it again
-if the app hasn't hydrated within 3 s, so a failed script load never leaves content invisible.
+`<Reveal>` fades content up 24 px once when it enters view. It uses one IntersectionObserver
+shared by the whole page (threshold 10%) plus CSS, and no animation library.
+
+- Server HTML: everything visible.
+- After hydration, each Reveal checks whether it is already on screen. If so, it is left as is.
+  If not, it gets `data-pending` (hidden, see "Scroll reveal" in `globals.css`) and fades up
+  the first time 10% of it scrolls into view.
+- Under reduced motion, `data-pending` has no visual effect.
+
+The head script still adds `<html class="js">`, but only for JS-dependent presentation (the
+clamped "Read more" text). It removes the class again if the app hasn't hydrated within 3 s, so
+no-JS visitors get the full text with no dead buttons.
 
 ---
 

@@ -6,9 +6,10 @@ const LIGHT_BG = "#f6f7fa";
 // Inline <head> script, runs before first paint:
 // 1. Theme: stored choice wins, otherwise follow the OS (live, until the visitor picks one).
 // 2. Browser UI colour (<meta name="theme-color">) always matches the theme actually shown.
-// 3. Adds `js` to <html> so scroll-reveal styles apply only when JS is running. If the app
-//    hasn't hydrated within 3s (blocked or failed scripts), the class is removed so content
-//    is never left invisible.
+// 3. Adds `js` to <html>, which enables JS-only presentation such as clamped "Read more"
+//    text. If the app hasn't hydrated within 3s (blocked or failed scripts), the class is
+//    removed again so no-JS visitors get the plain, complete page.
+//    (Scroll reveal does NOT depend on this class: see components/ui/Reveal.tsx.)
 export const themeInitScript = `(function(){try{
 var k='${STORAGE_KEY}',d=document.documentElement,m=matchMedia('(prefers-color-scheme: light)');
 function s(){try{return localStorage.getItem(k)}catch(e){return null}}
@@ -18,5 +19,5 @@ d.dataset.theme=s()||(m.matches?'light':'dark');sync();
 new MutationObserver(sync).observe(d,{attributes:true,attributeFilter:['data-theme']});
 m.addEventListener('change',function(e){if(!s())d.dataset.theme=e.matches?'light':'dark'});
 d.classList.add('js');
-setTimeout(function(){if(!window.__revealReady)d.classList.remove('js')},3000);
+setTimeout(function(){if(!window.__hydrated)d.classList.remove('js')},3000);
 }catch(e){}})();`;

@@ -110,6 +110,6 @@ Wait for confirmation or edits. Accuracy of claims is non-negotiable.
 - **Motion:** must be skipped under `prefers-reduced-motion`, must not loop on text, and must pause when off screen.
 - **Cards (`.card`) must not use `overflow: hidden`.** It clips the cursor-lit border; clip decorative children with their own rounded wrapper.
 - **Never set CSS `opacity` on SMIL-animated SVG elements** (it freezes the animation).
-- **Don't wrap the last ~60px of the page in `<Reveal>`.** It can never cross the reveal threshold.
+- **`<Reveal>` must never hide content that is already on screen.** It only marks off-screen content as pending; keep it that way (see `docs/interactions.md`, "Scroll reveal").
 - If a `globals.css` edit doesn't show in `next dev`, restart the dev server (`rm -rf .next/dev && npm run dev`); this is a known Turbopack dev quirk.
 - Never push or deploy without the user's explicit go-ahead. Work happens on local branches; the user reviews on localhost first.

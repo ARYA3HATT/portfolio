@@ -95,7 +95,8 @@ body {
 
 ::selection { background: color-mix(in srgb, var(--accent) 35%, transparent); color: var(--fg); }
 
-[tabindex="-1"]:focus { outline: none; }
+/* Programmatic focus targets (skip-link <main>, ⌘K jump destinations) — no ring on a whole section. */
+#main:focus, [data-jump-target]:focus { outline: none; }
 
 :focus-visible {
   outline: 2px solid var(--accent);
@@ -301,23 +302,31 @@ body {
 .cst-scan { stroke: var(--accent-fg); stroke-width: 1; stroke-opacity: 0.55; }
 .cst-hit { fill: none; stroke: var(--accent-fg); stroke-width: 1.2; }
 
-/* Draw-in: the first time the surrounding <Reveal> enters view, edges trace
-   themselves and nodes pop in left → right (--d = node x / width). */
+/* Draw-in: when the surrounding <Reveal> goes from pending to in view, edges trace
+   themselves and nodes pop in left → right (--d = node x / width).
+   .cst-intro does the same once on page load, for visuals that start on screen (hero). */
 @media (prefers-reduced-motion: no-preference) {
-  .js [data-reveal] .cst-edges path {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 0;
-    transition: stroke-dashoffset 1.8s var(--ease-out-expo) 0.1s;
-  }
-  .js [data-reveal]:not([data-in]) .cst-edges path { stroke-dashoffset: 1; }
-  .js [data-reveal] .cst-node {
+  .cst .cst-edges path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+  [data-reveal] .cst-edges path { transition: stroke-dashoffset 1.8s var(--ease-out-expo) 0.1s; }
+  [data-reveal][data-pending] .cst-edges path { stroke-dashoffset: 1; }
+  [data-reveal] .cst-node {
     transform-box: fill-box;
     transform-origin: center;
     transition: opacity 0.5s ease, transform 0.7s var(--ease-out-expo);
     transition-delay: calc(var(--d, 0) * 0.8s + 0.1s);
   }
-  .js [data-reveal]:not([data-in]) .cst-node { opacity: 0; transform: scale(0.2); }
+  [data-reveal][data-pending] .cst-node { opacity: 0; transform: scale(0.2); }
+
+  .cst-intro .cst-edges path { animation: cst-draw 2s var(--ease-out-expo) 0.5s both; }
+  .cst-intro .cst-node {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: cst-pop 0.7s var(--ease-out-expo) both;
+    animation-delay: calc(var(--d, 0) * 0.9s + 0.5s);
+  }
 }
+@keyframes cst-draw { from { stroke-dashoffset: 1; } }
+@keyframes cst-pop { from { opacity: 0; transform: scale(0.2); } }
 
 @keyframes cst-pulse {
   0%, 100% { transform: scale(1); opacity: 0.35; }
@@ -417,17 +426,32 @@ body {
 @keyframes progress-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 /* ───────────────────────── Scroll reveal ─────────────────────────
-   Visible by default. Hidden-until-in-view only when JS is running
-   (html.js, set by the head script) and motion is allowed. */
+   Visible by default (server HTML, no JS, reduced motion). Reveal.tsx marks only
+   content that starts off screen as [data-pending]; it fades up when it scrolls in. */
 @media (prefers-reduced-motion: no-preference) {
-  .js [data-reveal] {
+  [data-reveal] {
     transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
   }
-  .js [data-reveal]:not([data-in]) {
+  [data-reveal][data-pending] {
     opacity: 0;
     transform: translateY(24px);
   }
 }
+
+/* "Read more" clamp: only when JS can expand it again (html.js); without JS the full
+   text shows and the button is hidden. */
+.js .read-clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+@media (width >= 48rem) {
+  .js .read-clamp { -webkit-line-clamp: 3; line-clamp: 3; }
+}
+.js-only { display: none; }
+.js .js-only { display: inline-flex; }
 
 /* ───────────────────────── Hero entrance ───────────────────────── */
 @media (prefers-reduced-motion: no-preference) {
