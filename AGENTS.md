@@ -8,57 +8,108 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-## Adding a New Project (from a GitHub link)
+# Portfolio — agent instructions
 
-When the user gives a GitHub repo URL and asks to add it to the portfolio (e.g. "add this to my portfolio, below RAG: <url>" or "above RAG"), follow this EXACTLY.
+Personal portfolio (Next.js 16, React 19, Tailwind v4, TypeScript). Read these before changing anything:
+
+| File | What it governs |
+|---|---|
+| `src/data/index.ts` | **All content.** Components render whatever this file says. |
+| `src/data/validate.ts` | Build-time content rules. A violation fails `npm run build` with a readable list. |
+| `DESIGN.md` | Tokens, type, components, motion rules. |
+| `docs/interactions.md` | Every animation/interaction: how it works, files, gotchas, test checklist. |
+
+**Verification command for any change:** `npm run check` (= `tsc --noEmit && eslint . && next build`). It must pass.
+
+---
+
+## Adding a new project (from a GitHub link)
+
+When the user gives a GitHub repo URL and asks to add it (e.g. "add this to my portfolio, below RAG: <url>"), follow this **exactly**. It is a **data-only** change: no component, style or doc edits are needed for a normal project, and none are allowed unless the user asks.
 
 ### Step 0 — Safety
 `git add -A && git commit -m "checkpoint before adding project <name>"`
 
 ### Step 1 — Position
-Projects render in `projects` array order in `src/data/index.ts` (earlier = higher on page).
-- "below/after RAG" → insert immediately AFTER the RAG entry (id: `"rag-vapt"`).
+Projects render in `projects` array order (earlier = higher on the page). Featured (`tier: "flagship"`) and compact (`tier: "grid"`) projects are rendered in separate groups, each in array order.
+- "below/after RAG" → insert immediately AFTER the entry with `id: "rag-vapt"`.
 - "above/before RAG" / "new lead" → insert immediately BEFORE it (index 0).
-Inserting shifts later projects down automatically; never renumber.
+- Never renumber anything; there is no numbering field.
 
 ### Step 2 — Read the repo and DRAFT the entry
-Read the repo (README, code, structure, languages, dependencies). Draft a project object matching the CURRENT `Project` schema:
+Read the repo (README, code, structure, dependencies). Draft an object matching the `Project` interface in `src/data/index.ts`:
 
-```typescript
-export interface Project {
-  id: string;                       // unique slug
-  name: string;                     // display title
-  tagline: string;                  // one-line hook
-  tier: "flagship" | "grid";        // flagship = featured card; grid = compact card
-  category: "genai" | "ml" | "data" | "cyber" | "fs";  // shown as the card label
-  status: string[];                 // one or more status chips (RAG has two)
-  overview: string;                 // 2-3 sentence overview
-  stack: string[];                  // technologies (render as monochrome icon chips)
-  results?: { value: string; label: string }[];  // RESULTS mode (used for flagship results)
-  coreIdea?: string;                // CORE IDEA mode (use results OR coreIdea, never both)
-  visualType: "retrieval-graph" | "pipeline-flow" | "scatter-outliers" | "series-line" | "decision-tree" | "generic";
-  repo: string;                     // primary GitHub URL
-  paper?: string;                   // optional secondary link
+```ts
+{
+  id: "kebab-case-slug",        // unique; becomes the #anchor; must NOT be top/main/work/about/skills/contact
+  name: "Display Title",
+  tagline: "One-line hook",
+  tier: "flagship" | "grid",    // flagship = big featured card; grid = compact card
+  category: "genai" | "ml" | "data" | "cyber" | "fs",   // shown as the card's label
+  status: ["Short chip"],       // ≥1, sentence case, e.g. "Personal project", "Kaggle competition"
+  overview: "2–3 sentences, plain language, no buzzwords.",
+  stack: ["Python", "FastAPI"], // ≥1; logo shown automatically if one is mapped, else text chip
+  results?: [{ value: "0.91", label: "F1 score" }],     // EITHER results…
+  coreIdea?: "One sentence on the key technical idea.", // …OR coreIdea — never both
+  visualType: "retrieval-graph" | "pipeline-flow" | "scatter-outliers" | "series-line" | "decision-tree" | "generic",
+  repo: "https://github.com/<owner>/<repo>",
+  paper?: "https://…",          // optional second link
 }
 ```
 
-Infer: `id`, `name`, `tagline`, `overview` (2-3 sentences, no buzzwords), `stack` (technologies auto-rendered as icon chips), `category` (match the enum), `status` (array of short chips), `results` (`{value,label}[]`) OR `coreIdea` (one sentence — use ONE, never both), `visualType` (`retrieval-graph` / `pipeline-flow` / `scatter-outliers` / `series-line` / `decision-tree` / `generic`), `tier` (`flagship` featured card or `grid` compact card), `repo` (the URL), and `paper` (optional).
+**Choosing `visualType`** (flagship only; compact cards always render `generic`). The visual animates a data flow that should match how the project works:
+
+| `visualType` | Pick it when the project is… | What the hover animation shows |
+|---|---|---|
+| `retrieval-graph` | RAG, semantic search, retrieval | chunks → retrievers → answer |
+| `pipeline-flow` | multi-stage / multi-agent / orchestration pipeline | packets through parallel stages + a feedback loop |
+| `scatter-outliers` | anomaly / fraud / outlier detection | a scan line that flags outliers |
+| `series-line` | time series, forecasting, markets | a packet tracing a rising series |
+| `decision-tree` | adaptive testing, trees, decision/recommendation logic | paths from root to a final estimate |
+| `generic` | anything else, or unsure | a seeded walk through a cluster — always safe |
+
+Never invent a new `visualType` for a project. If none fits, use `generic`. Adding a new type is a component change: only on explicit request, following `docs/interactions.md` §4.
+
+**Payoff rules (enforced by `validate.ts`):**
+- `tier: "flagship"` → must have `results` **or** `coreIdea` (exactly one). Otherwise the build fails.
+- `tier: "grid"` → may have either or neither, never both.
+- `results` values are displayed verbatim. A plain number with an optional unit (`0.91`, `98%`, `200K`) counts up on screen; anything else (`0.69→0.81`, `p=0.0023`) shows statically. Both are fine. **Never reformat a number to make it animate.**
 
 ### Step 3 — CONFIRM before writing (accuracy gate)
-Do NOT insert yet. Show the drafted entry and FLAG for the user to confirm:
-1. ANY metric/number from the README not certainly a real, verified result — user must confirm each.
-   NEVER put unverified/placeholder metrics on the portfolio.
-2. The chosen tier and visualType.
-3. The category and the overview's framing/tone.
-Wait for confirmation/edits. Accuracy of claims is non-negotiable.
+Do NOT insert yet. Show the drafted entry and ask the user to confirm:
+1. **Every metric/number.** Anything from a README that is not certainly a real, verified result must be confirmed by the user, item by item. NEVER put unverified or placeholder metrics on the portfolio.
+2. The chosen `tier` and `visualType` (say why, using the table above).
+3. The `category` and the overview's framing and tone.
+
+Wait for confirmation or edits. Accuracy of claims is non-negotiable.
 
 ### Step 4 — Insert and verify
-After confirmation, add the object at the chosen position. Run `npx tsc --noEmit`, `npx eslint .` and `npm run build` (all must pass). Verify it renders at the right position (featured card or compact card), the constellation shows, chips render, and the payoff (Results or Core idea) displays.
+1. Add the object at the chosen position.
+2. If a stack item has an official logo in the `simple-icons` package that isn't mapped yet, you MAY add it to `src/lib/techIcons.ts` (import + one map line). Nothing else.
+3. Run `npm run check`. Must pass. If the content check fails, fix the **data**, never the validator.
+4. With `npm run dev` running, check at http://localhost:3000:
+   - the card is in the right position and its `#id` link works;
+   - the payoff shows (Results numbers count up once, or the Core idea);
+   - featured: the visual draws in on scroll; on hover, packets flow and the card border lights under the cursor;
+   - phone width (390px): no sideways scroll, and the card reads well.
+5. Commit: `git commit -m "content: add <project name>"`.
 
 ### Hard rules
-- DATA-ONLY addition. Existing components (`FeaturedProject` / `ProjectCard` in `src/components/sections/Work.tsx`, and `Constellation`) render all layout, typography and motion from data. Do NOT touch any component, the design system (`DESIGN.md`), fonts, animations, or other projects.
-- The hero proof strip (`highlights` in `src/data/index.ts`) is curated separately — only change it if the user asks, and every value must match a project result exactly.
-- If a technology has a real logo in `simple-icons` that isn't mapped yet, you may add it to `src/lib/techIcons.ts`; otherwise it renders as a text-only chip (that's fine).
-- GitHub repo is the only project link (+ optional paper). Never add a demo link.
-- Array position controls order; no manual numbering field.
-- A new project must not alter anything else.
+- **Data-only.** Do not touch components, `globals.css`, `DESIGN.md`, fonts, animations, or other projects' entries when adding a project.
+- **Hero results strip** (`highlights`): curated separately. Change it only if the user asks. It must have exactly 3 entries, and each `value` + `label` must match a result of its `projectId` exactly (enforced).
+- GitHub repo is the only project link (+ optional `paper`). Never add a demo link.
+- Array position controls order. A new project must not alter anything else.
+- Never weaken `src/data/validate.ts` to make a build pass.
+
+---
+
+## Changing design or interactions (only when the user asks)
+
+- Read `DESIGN.md` and `docs/interactions.md` first, and update them in the same change.
+- **Colours:** only through the tokens in `globals.css`. Any new text colour must pass WCAG AA (≥ 4.5:1) on `--bg` and `--card` in both themes.
+- **Motion:** must be skipped under `prefers-reduced-motion`, must not loop on text, and must pause when off screen.
+- **Cards (`.card`) must not use `overflow: hidden`.** It clips the cursor-lit border; clip decorative children with their own rounded wrapper.
+- **Never set CSS `opacity` on SMIL-animated SVG elements** (it freezes the animation).
+- **Don't wrap the last ~60px of the page in `<Reveal>`.** It can never cross the reveal threshold.
+- If a `globals.css` edit doesn't show in `next dev`, restart the dev server (`rm -rf .next/dev && npm run dev`); this is a known Turbopack dev quirk.
+- Never push or deploy without the user's explicit go-ahead. Work happens on local branches; the user reviews on localhost first.

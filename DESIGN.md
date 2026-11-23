@@ -11,8 +11,10 @@ disagree, fix whichever one is wrong in the same change.
 2. **Readable before decorative.** Every text colour passes WCAG AA (4.5:1) in both themes.
    Body copy is a proportional sans, left-aligned. Monospace is for labels, metrics and chips only.
 3. **One accent.** Blue (`--accent`) is the only hue. No purple, pink or green.
-4. **Quiet motion.** Motion confirms an action or reveals content once. Nothing loops in the
-   reading path, and everything stops under `prefers-reduced-motion`.
+4. **Motion that explains, never decorates text.** Motion reveals content once, or shows how a
+   project works (its visual's data flow). Loops live only inside decorative visuals, never on
+   text, run only while on screen, and everything stops under `prefers-reduced-motion`.
+   Full reference: [`docs/interactions.md`](docs/interactions.md).
 5. **Same site on every device.** No "if mobile, hide it" logic. Layouts reflow; effects are cheap
    enough to keep.
 
@@ -48,7 +50,7 @@ Fonts are self-hosted with `next/font` (no requests to Google at runtime).
 
 | Role | Font | Size | Weight | Notes |
 | --- | --- | --- | --- | --- |
-| Hero name | Syne | `clamp(40px, 11.5vw, 136px)` | 800 | `leading-[0.88]`, `-0.045em` |
+| Hero name | Syne | `clamp(40px, 11.5vw, 96px)` | 800 | `leading-[1]`, `-0.04em`; "Bajpai" in `--muted`; lines rise from their own clip (`.name-line`) |
 | Section title (`.section-title`) | Syne | `clamp(36px, 5vw, 60px)` | 800 | Trailing words in `<em>` render in `--muted` |
 | Project title | Syne | 26 → 30px | 700 | |
 | Metric value | Syne | 34 → 48px | 700 | |
@@ -63,7 +65,10 @@ Section eyebrows are numbered in page order: `01 — Selected work`, `02 — Abo
 ## 4. Components (`@layer components`)
 
 - **`.card`** — the only surface. Hairline border, faint fill, accent light pooled top-left,
-  20px radius. No blur, no drop shadows, no masks that fade an edge away.
+  20px radius. No blur, no drop shadows, no masks that fade an edge away. Under a mouse, the
+  border lights up around the cursor (pointer light). **Cards must not use `overflow: hidden`**
+  (it clips the lit border); wrap a decorative child that needs clipping in its own
+  `absolute inset-0 overflow-hidden rounded-[inherit]` div.
 - **`.btn` + `.btn-primary` / `.btn-ghost` / `.btn-sm`** — pill buttons, 44px tall (36px for `-sm`).
   One primary button per view.
 - **`.link-arrow`** — underlined text link with an arrow; min 32px tall for touch.
@@ -71,13 +76,19 @@ Section eyebrows are numbered in page order: `01 — Selected work`, `02 — Abo
   otherwise text only. Never a placeholder glyph.
 - **`.status`** — small static accent dot + mono text. Does not pulse.
 - **`Constellation`** — decorative SVG node network, one layout per project `visualType`, seeded
-  from the project id. Server-rendered, `aria-hidden`. Hub rings pulse only while the card is
-  hovered (`.group:hover`) or inside a `.cst-live` container, and never with reduced motion.
+  from the project id. Server-rendered, `aria-hidden`. Draws itself in on reveal; on hover, packets
+  flow along routes that mirror the project's architecture; hub rings pulse while hovered or
+  inside `.cst-live`. See `docs/interactions.md` §4.
+- **`CountUp`** — metric that counts up once on first view (plain numbers only; `0.69→0.81` and
+  `p=0.0023` stay static by design).
+- **`.wordmark`** — footer sign-off: the name edge to edge, cropped by the page bottom, lit by
+  the cursor.
 
 ## 5. Motion
 
 - Easing everywhere: `cubic-bezier(0.16, 1, 0.3, 1)` (`--ease-out-expo`).
-- **Hero:** elements rise in once on load, 80ms stagger (`.rise`, `--i`).
+- **Hero:** elements rise in once on load, 80ms stagger (`.rise`, `--i`); the name's lines slide
+  up from behind their own clipping edge; result numbers count up (staggered 120ms).
 - **Sections:** `Reveal` fades content up 24px once when it enters the viewport (IntersectionObserver
   + CSS, no animation library). Progressive enhancement: content is visible in the server HTML and
   only hidden-until-revealed when `<html class="js">` is set by the head script; if the app hasn't
@@ -85,10 +96,15 @@ Section eyebrows are numbered in page order: `01 — Selected work`, `02 — Abo
 - **Ambient:** two blurred accent orbs drift over 40–48s.
 - **Scroll progress:** 2px accent bar driven by CSS `animation-timeline: scroll()`; hidden where
   unsupported.
+- **Project visuals:** draw-in on reveal (edges trace 1.8s, nodes pop in left → right), data flow
+  while hovered (touch: while on screen), hub pulse. Timelines are paused whenever not needed.
+- **Pointer light:** card borders and the footer wordmark light up around the cursor (mouse only).
 - CSS `prefers-reduced-motion` guards turn all of the above off for visitors who ask for less motion.
+- Details, files and tuning knobs for every item: [`docs/interactions.md`](docs/interactions.md).
 
-Not allowed: custom cursors, particle canvases, typewriter text, marquees, shimmer text,
-scroll-jacking, parallax, anything that loops in the reading path.
+Not allowed: custom cursors, cursor trails, full-page particle canvases, typewriter text,
+marquees, shimmer text, scroll-jacking, parallax, 3D/WebGL scenes, sound, and anything animating
+text in a loop.
 
 ## 6. Accessibility contract
 
